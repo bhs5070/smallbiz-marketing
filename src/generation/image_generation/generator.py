@@ -1,21 +1,20 @@
 """
-Image Generator (Z-Image Turbo)
-Z-Image Turbo 모델을 사용한 고속 이미지 생성
+Image Generator (Multi-Backend)
+다중 백엔드 지원 이미지 생성기
+
+지원 백엔드:
+- local: Z-Image Turbo (GPU, 기본값)
+- dalle: DALL-E 3 (OpenAI API)
+- stability: Stability AI (API)
 
 노드 기반 아키텍처:
 - PromptProcessorNode: 한글 → 영어 프롬프트 변환
-- Text2ImageNode / Image2ImageNode: 이미지 생성
+- Text2ImageNode / Text2ImageAPINode: 이미지 생성
 - SaveImageNode: 이미지 저장
-
-특징:
-- 8 steps로 고품질 이미지 생성 (~1-2초)
-- 긴 프롬프트 지원 (CLIP 77 토큰 제한 없음, T5 기반)
-- LoRA를 통한 스타일 전환
-- Negative Prompt 미지원 (CFG 미사용)
 
 흐름:
 1. PromptProcessorNode → 한글 입력 → 영어 프롬프트
-2. Text2ImageNode/Image2ImageNode → 이미지 생성
+2. Text2ImageNode/API → 이미지 생성
 3. SaveImageNode → 이미지 저장
 4. Backend → 저장 경로/URL 반환
 """
@@ -31,6 +30,7 @@ from src.utils.logging import get_logger
 from .workflow import ImageGenerationWorkflow
 from .nodes.base import BaseNode
 from .nodes.text2image import Text2ImageNode
+from .nodes.text2image_api import Text2ImageAPINode
 from .nodes.image2image import Image2ImageNode
 from .nodes.prompt_processor import PromptProcessorNode
 from .nodes.save_image import SaveImageNode
@@ -39,6 +39,8 @@ from .nodes.text_overlay import TextOverlayNode
 from .nodes.preprocessing import BackgroundRemovalNode
 from .nodes.product_layout_analyzer import ProductLayoutAnalyzerNode
 from .nodes.postprocessing import BackgroundCompositeNode
+from .config import backend_config, BackendType
+from .service import ImageGenerationService
 
 logger = get_logger(__name__)
 
@@ -61,7 +63,8 @@ def generate_and_save_image(
     strength: float = 0.6,  # I2I 변형 강도 (0.3~0.7 권장)
     control_type: Literal["canny", "depth", "pose"] = "canny",
     controlnet_conditioning_scale: float = 0.8,
-    need_rmbg: bool = False,  # NEW: 제품 배경 제거 + 합성 모드
+    need_rmbg: bool = False,  # 제품 배경 제거 + 합성 모드
+    backend: Optional[BackendType] = None,  # NEW: 백엔드 선택 (local, dalle, stability)
     progress_callback: Optional[Callable[[Dict[str, Any]], None]] = None,
 ) -> Dict[str, Any]:
     """
@@ -69,7 +72,7 @@ def generate_and_save_image(
 
     노드 기반 워크플로우:
     1. PromptProcessorNode: 한글 → 영어 프롬프트 변환 + 텍스트 추출
-    2. Text2ImageNode/Image2ImageNode: 이미지 생성
+    2. Text2ImageNode/Text2ImageAPINode: 이미지 생성 (백엔드에 따라)
     3. GPTLayoutAnalyzerNode: GPT-4V 이미지 분석 및 레이아웃 결정 (조건부)
     4. TextOverlayNode: 텍스트 오버레이 (조건부)
     5. SaveImageNode: 이미지 저장
@@ -77,7 +80,7 @@ def generate_and_save_image(
     Args:
         user_input: 한글 사용자 입력 (자동으로 영어 프롬프트로 변환)
             예: "카페 신메뉴 딸기라떼 홍보, 따뜻한 느낌"
-        style: 이미지 스타일 (LoRA로 적용)
+        style: 이미지 스타일 (LoRA로 적용, local 백엔드만)
             - "realistic": 사실적 사진 스타일 (베이스 모델)
             - "ultra_realistic": realistic과 동일
             - "semi_realistic": 반사실적 (LoRA)
@@ -89,14 +92,19 @@ def generate_and_save_image(
             - "16:9": 와이드 (1344x768)
             - "9:16": 세로 (768x1344)
         industry: 업종 (참고용 키워드 제공)
-        num_inference_steps: 생성 스텝 수 (기본: 8, Z-Image Turbo 권장값)
-        seed: 랜덤 시드 (재현성)
+        num_inference_steps: 생성 스텝 수 (기본: 8, local 백엔드만)
+        seed: 랜덤 시드 (재현성, local/stability만)
         filename: 커스텀 파일명 (선택, 미사용 - 해시 기반 자동 생성)
         storage_dir: 커스텀 저장 디렉토리 (선택)
-        reference_image: I2I용 참조 이미지 (선택)
-        strength: I2I 변형 강도 (0.3~0.7 권장)
+        reference_image: I2I용 참조 이미지 (선택, local 백엔드만)
+        strength: I2I 변형 강도 (0.3~0.7 권장, local 백엔드만)
         control_type: ControlNet 타입 (현재 미사용)
         controlnet_conditioning_scale: ControlNet 강도 (현재 미사용)
+        backend: 이미지 생성 백엔드 선택
+            - None: 기본값 (환경변수 또는 local)
+            - "local": Z-Image Turbo (GPU 필요)
+            - "dalle": DALL-E 3 (OpenAI API)
+            - "stability": Stability AI (API)
 
     Returns:
         Dict[str, Any]: 생성 결과
@@ -112,16 +120,25 @@ def generate_and_save_image(
                 "generation_time": float,
                 "prompt": str,
                 "generation_method": str,
+                "backend": str,  # 사용된 백엔드 (local, dalle, stability)
                 "error": str or None
             }
 
     Example:
+        >>> # 기본 사용 (local 백엔드)
         >>> result = generate_and_save_image(
         ...     user_input="카페 신메뉴 딸기라떼 홍보, 따뜻한 느낌",
         ...     style="realistic",
         ...     aspect_ratio="16:9"
         ... )
         >>> print(result["image_path"])
+
+        >>> # DALL-E 3 사용
+        >>> result = generate_and_save_image(
+        ...     user_input="카페 신메뉴 딸기라떼 홍보",
+        ...     aspect_ratio="16:9",
+        ...     backend="dalle"
+        ... )
     """
     start_time = time.time()
 
@@ -144,6 +161,52 @@ def generate_and_save_image(
             generation_method = "i2i"
         else:
             generation_method = "t2i"
+
+        # 백엔드 결정 (None이면 기본값)
+        effective_backend = backend or backend_config.DEFAULT_BACKEND
+
+        # API 백엔드 사용 시 Service 기반 처리 (T2I만 지원)
+        if effective_backend in ("dalle", "stability") and reference_image is None:
+            logger.info(f"[Generator] Using API backend: {effective_backend}")
+
+            if storage_dir is None:
+                storage_dir = DEFAULT_STORAGE_DIR
+
+            service = ImageGenerationService(
+                backend_type=effective_backend,
+                storage_dir=storage_dir,
+            )
+
+            service_result = service.generate(
+                user_input=user_input,
+                style=style,
+                aspect_ratio=aspect_ratio,
+                industry=industry,
+                seed=seed,
+                num_inference_steps=num_inference_steps,
+                save_image=True,
+                progress_callback=progress_callback,
+            )
+
+            generation_time = time.time() - start_time
+
+            return {
+                "success": service_result["success"],
+                "image_path": service_result.get("image_path"),
+                "filename": service_result.get("filename"),
+                "width": service_result.get("width"),
+                "height": service_result.get("height"),
+                "style": style,
+                "aspect_ratio": aspect_ratio,
+                "industry": industry,
+                "seed": service_result.get("seed"),
+                "generation_time": generation_time,
+                "prompt": service_result.get("prompt"),
+                "revised_prompt": service_result.get("revised_prompt"),  # DALL-E
+                "generation_method": generation_method,
+                "backend": service_result.get("backend", effective_backend),
+                "error": service_result.get("error"),
+            }
 
         # 저장 디렉토리 설정
         if storage_dir is None:
@@ -296,6 +359,7 @@ def generate_and_save_image(
             "generation_time": generation_time,
             "prompt": result["prompt"],
             "generation_method": generation_method,
+            "backend": "local",  # 로컬 워크플로우는 항상 local 백엔드
             "error": None
         }
 
@@ -317,6 +381,7 @@ def generate_and_save_image(
             "generation_time": generation_time,
             "prompt": None,
             "generation_method": "i2i" if reference_image is not None else "t2i",
+            "backend": backend or backend_config.DEFAULT_BACKEND,
             "error": error_msg
         }
 

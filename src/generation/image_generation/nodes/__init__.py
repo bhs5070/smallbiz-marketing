@@ -3,10 +3,16 @@ Image Generation Nodes
 
 노드 기반 이미지 생성 파이프라인 컴포넌트
 각 노드는 독립적으로 동작하며, 워크플로우에서 조합하여 사용
+
+지원 노드:
+- Text2ImageNode: 로컬 Z-Image Turbo
+- Text2ImageAPINode: API 백엔드 (DALL-E, Stability)
+- Image2ImageNode: I2I 변환
 """
 
 from .base import BaseNode
 from .text2image import Text2ImageNode
+from .text2image_api import Text2ImageAPINode, DalleNode, StabilityNode
 from .image2image import Image2ImageNode
 from .prompt_processor import PromptProcessorNode
 from .save_image import SaveImageNode
@@ -19,9 +25,13 @@ from .postprocessing import BackgroundCompositeNode
 __all__ = [
     # Base
     "BaseNode",
-    # Core Generation Nodes
+    # Core Generation Nodes (Local)
     "Text2ImageNode",
     "Image2ImageNode",
+    # Core Generation Nodes (API)
+    "Text2ImageAPINode",
+    "DalleNode",
+    "StabilityNode",
     # Preprocessing Nodes
     "BackgroundRemovalNode",
     # Utility Nodes

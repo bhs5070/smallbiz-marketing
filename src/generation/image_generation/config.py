@@ -1,10 +1,16 @@
 """
 Image Generation Configuration
-이미지 생성 모듈을 위한 설정 파일 (현재 Z-Image Turbo 사용)
+이미지 생성 모듈을 위한 설정 파일
+
+지원 백엔드:
+- local: Z-Image Turbo (GPU 필요, 기본값)
+- dalle: DALL-E 3 (OpenAI API)
+- stability: Stability AI (Stability API)
 """
 
-from dataclasses import dataclass
-from typing import Optional, Tuple
+import os
+from dataclasses import dataclass, field
+from typing import Optional, Tuple, Dict, List, Literal
 
 
 @dataclass
@@ -147,9 +153,145 @@ class PostprocessConfig:
     TEXT_PADDING: int = 20
 
 
+# =============================================================================
+# Backend Configuration (Strategy 패턴)
+# =============================================================================
+
+BackendType = Literal["local", "dalle", "stability"]
+
+
+@dataclass
+class BackendDimensionConfig:
+    """백엔드별 해상도 제약"""
+
+    # 지원 해상도 목록 (width, height)
+    supported_dimensions: List[Tuple[int, int]] = field(default_factory=list)
+
+    # 해상도 제약
+    min_dimension: int = 256
+    max_dimension: int = 4096
+
+    # 배수 제약 (예: 64의 배수)
+    dimension_multiple: int = 1
+
+    def __post_init__(self):
+        if not self.supported_dimensions:
+            self.supported_dimensions = [(1024, 1024)]
+
+
+@dataclass
+class BackendConfig:
+    """
+    이미지 생성 백엔드 설정
+
+    환경변수:
+        OPENAI_API_KEY: DALL-E 3 API 키
+        STABILITY_API_KEY: Stability AI API 키
+        IMAGE_BACKEND: 기본 백엔드 (local, dalle, stability)
+    """
+
+    # 기본 백엔드 (환경변수로 오버라이드 가능)
+    DEFAULT_BACKEND: BackendType = "local"
+
+    # API 키 (환경변수에서 로드)
+    OPENAI_API_KEY: Optional[str] = None
+    STABILITY_API_KEY: Optional[str] = None
+
+    # API 엔드포인트
+    DALLE_MODEL: str = "dall-e-3"
+    STABILITY_MODEL: str = "stable-diffusion-xl-1024-v1-0"
+    STABILITY_API_HOST: str = "https://api.stability.ai"
+
+    # 백엔드별 해상도 설정
+    BACKEND_DIMENSIONS: Dict[str, BackendDimensionConfig] = field(default_factory=dict)
+
+    # 타임아웃 (초)
+    API_TIMEOUT: int = 120
+
+    # 재시도 설정
+    MAX_RETRIES: int = 3
+    RETRY_DELAY: float = 1.0
+
+    def __post_init__(self):
+        # 환경변수에서 API 키 로드
+        if self.OPENAI_API_KEY is None:
+            self.OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
+
+        if self.STABILITY_API_KEY is None:
+            self.STABILITY_API_KEY = os.getenv("STABILITY_API_KEY")
+
+        # 환경변수에서 기본 백엔드 오버라이드
+        env_backend = os.getenv("IMAGE_BACKEND")
+        if env_backend and env_backend in ("local", "dalle", "stability"):
+            self.DEFAULT_BACKEND = env_backend
+
+        # 백엔드별 해상도 설정 초기화
+        if not self.BACKEND_DIMENSIONS:
+            self.BACKEND_DIMENSIONS = {
+                "local": BackendDimensionConfig(
+                    supported_dimensions=[
+                        (1024, 1024),   # 1:1
+                        (896, 1152),    # 3:4
+                        (1152, 896),    # 4:3
+                        (1344, 768),    # 16:9
+                        (768, 1344),    # 9:16
+                    ],
+                    dimension_multiple=16,
+                ),
+                "dalle": BackendDimensionConfig(
+                    supported_dimensions=[
+                        (1024, 1024),   # 정사각형
+                        (1792, 1024),   # 가로 (Wide)
+                        (1024, 1792),   # 세로 (Tall)
+                    ],
+                ),
+                "stability": BackendDimensionConfig(
+                    supported_dimensions=[
+                        (1024, 1024),   # 1:1
+                        (1152, 896),    # 4:3
+                        (896, 1152),    # 3:4
+                        (1216, 832),    # 3:2
+                        (832, 1216),    # 2:3
+                        (1344, 768),    # 16:9
+                        (768, 1344),    # 9:16
+                        (1536, 640),    # 21:9
+                        (640, 1536),    # 9:21
+                    ],
+                    dimension_multiple=64,
+                ),
+            }
+
+    def get_api_key(self, backend: BackendType) -> Optional[str]:
+        """백엔드별 API 키 반환"""
+        if backend == "dalle":
+            return self.OPENAI_API_KEY
+        elif backend == "stability":
+            return self.STABILITY_API_KEY
+        return None
+
+    def get_dimension_config(self, backend: BackendType) -> BackendDimensionConfig:
+        """백엔드별 해상도 설정 반환"""
+        return self.BACKEND_DIMENSIONS.get(
+            backend,
+            BackendDimensionConfig()
+        )
+
+    def is_backend_available(self, backend: BackendType) -> bool:
+        """백엔드 사용 가능 여부 확인"""
+        if backend == "local":
+            # GPU 체크는 런타임에 수행
+            return True
+        elif backend == "dalle":
+            return self.OPENAI_API_KEY is not None
+        elif backend == "stability":
+            return self.STABILITY_API_KEY is not None
+        return False
+
+
 # 전역 설정 인스턴스
 model_config = ModelConfig()
 aspect_ratio_templates = AspectRatioTemplates()
 generation_config = GenerationConfig()
 preprocess_config = PreprocessConfig()
 postprocess_config = PostprocessConfig()
+backend_config = BackendConfig()
