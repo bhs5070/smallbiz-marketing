@@ -304,6 +304,7 @@ class TrendAgent:
         self,
         query: str,
         user_context: Optional[UserContext] = None,
+        tool_mode: str = "auto",
     ) -> Dict[str, Any]:
         """
         Agent 실행
@@ -316,6 +317,7 @@ class TrendAgent:
             {"question": ..., "answer": ..., "intent": ..., "steps": [...]}
         """
         intent = self.intent_router.classify(query)
+        allowed_tools = self._select_tools(tool_mode)
 
         # 컨텍스트 추가
         enhanced_query = query
@@ -346,10 +348,66 @@ class TrendAgent:
             if self.verbose:
                 print(f"\n--- Iteration {iteration + 1} ---")
 
-            response = self.llm.invoke(messages, tools=TOOLS)
+            if allowed_tools:
+                response = self.llm.invoke(messages, tools=allowed_tools)
+            else:
+                response = self.llm.invoke(messages)
 
-            # Tool Call이 없으면 최종 답변
+            # Tool Call이 없으면 최종 답변 (필요 시 강제 근거 보강)
             if not response.tool_calls:
+                if tool_mode in ("web+rag", "rag_only", "web_only"):
+                    # 필요시 보충 실행 (중복 없이)
+                    if tool_mode in ("web+rag", "web_only") and web_result is None:
+                        web_result = web_search(query)
+                        steps.append({"tool": "web_search", "args": {"query": query}, "result": web_result})
+                    if tool_mode in ("web+rag", "rag_only") and rag_result is None:
+                        rag_result = rag_search(query)
+                        steps.append({"tool": "rag_search", "args": {"query": query}, "result": rag_result})
+
+                    if tool_mode == "web+rag":
+                        hybrid_result = f"[웹 검색]\n{web_result}\n\n[사례 검색]\n{rag_result}"
+                        steps.append({
+                            "tool": "hybrid_search",
+                            "args": {"query": query},
+                            "result": hybrid_result,
+                        })
+                        messages.append(
+                            HumanMessage(
+                                content=(
+                                    "[추가 근거] 아래 웹/사례 결과를 참고해 답변하세요. "
+                                    "참고 매장 섹션에는 사례 검색에서 실제로 참고한 매장만 bullet로 작성하세요.\n\n"
+                                    f"{hybrid_result}"
+                                )
+                            )
+                        )
+                    elif tool_mode == "web_only":
+                        messages.append(
+                            HumanMessage(
+                                content=(
+                                    "[추가 근거] 아래 웹 검색 결과를 참고해 답변하세요.\n\n"
+                                    f"[웹 검색]\n{web_result}"
+                                )
+                            )
+                        )
+                    else:
+                        messages.append(
+                            HumanMessage(
+                                content=(
+                                    "[추가 근거] 아래 사례 결과를 참고해 답변하세요. "
+                                    "참고 매장 섹션에는 사례 검색에서 실제로 참고한 매장만 bullet로 작성하세요.\n\n"
+                                    f"[사례 검색]\n{rag_result}"
+                                )
+                            )
+                        )
+
+                    final_response = self.llm.invoke(messages)
+                    return {
+                        "question": query,
+                        "answer": final_response.content,
+                        "intent": intent,
+                        "steps": steps,
+                    }
+
                 if self.verbose:
                     print("Final Answer Generated")
                 return {
@@ -401,31 +459,42 @@ class TrendAgent:
                     )
                 )
 
-            # 트렌드 의도라면 웹+RAG 근거를 보강하고 인용을 강제
-            if intent == "agent":
+            # Tool mode에 따라 근거를 보강하고 인용을 강제
+            if tool_mode in ("web+rag", "rag_only"):
                 # 필요시 보충 실행 (중복 없이)
-                if web_result is None:
+                if tool_mode == "web+rag" and web_result is None:
                     web_result = web_search(query)
                     steps.append({"tool": "web_search", "args": {"query": query}, "result": web_result})
                 if rag_result is None:
                     rag_result = rag_search(query)
                     steps.append({"tool": "rag_search", "args": {"query": query}, "result": rag_result})
 
-                hybrid_result = f"[웹 검색]\n{web_result}\n\n[사례 검색]\n{rag_result}"
-                steps.append({
-                    "tool": "hybrid_search",
-                    "args": {"query": query},
-                    "result": hybrid_result,
-                })
-                messages.append(
-                    HumanMessage(
-                        content=(
-                            "[추가 근거] 아래 웹/사례 결과를 참고해 답변하세요. "
-                            "참고 매장 섹션에는 사례 검색에서 실제로 참고한 매장만 bullet로 작성하세요.\n\n"
-                            f"{hybrid_result}"
+                if tool_mode == "web+rag":
+                    hybrid_result = f"[웹 검색]\n{web_result}\n\n[사례 검색]\n{rag_result}"
+                    steps.append({
+                        "tool": "hybrid_search",
+                        "args": {"query": query},
+                        "result": hybrid_result,
+                    })
+                    messages.append(
+                        HumanMessage(
+                            content=(
+                                "[추가 근거] 아래 웹/사례 결과를 참고해 답변하세요. "
+                                "참고 매장 섹션에는 사례 검색에서 실제로 참고한 매장만 bullet로 작성하세요.\n\n"
+                                f"{hybrid_result}"
+                            )
                         )
                     )
-                )
+                else:
+                    messages.append(
+                        HumanMessage(
+                            content=(
+                                "[추가 근거] 아래 사례 결과를 참고해 답변하세요. "
+                                "참고 매장 섹션에는 사례 검색에서 실제로 참고한 매장만 bullet로 작성하세요.\n\n"
+                                f"[사례 검색]\n{rag_result}"
+                            )
+                        )
+                    )
 
                 # 보강 후 바로 최종 답변 생성
                 final_response = self.llm.invoke(messages)
@@ -449,6 +518,18 @@ class TrendAgent:
         """Agent 사용 여부 판단 (trend_web 인텐트일 때)"""
         intent = self.intent_router.classify(query)
         return intent == "trend_web"
+
+    def _select_tools(self, tool_mode: str) -> List[Dict[str, Any]]:
+        """tool_mode에 맞는 tools 리스트 반환"""
+        if tool_mode == "rag_only":
+            return [t for t in TOOLS if t["function"]["name"] == "rag_search"]
+        if tool_mode == "web_only":
+            return [t for t in TOOLS if t["function"]["name"] == "web_search"]
+        if tool_mode == "web+rag":
+            return TOOLS
+        if tool_mode == "none":
+            return []
+        return TOOLS
 
 
 # --------------------------------------------
@@ -498,9 +579,9 @@ class SmallBizConsultant:
     5개 인텐트에 따라 라우팅:
     - chitchat → LLM 직접 응답
     - trend_web → Agent (웹 검색 + RAG)
-    - task_action → 생성 모듈 (현재는 RAG fallback)
-    - marketing_counsel → RAG
-    - doc_rag → RAG
+    - task_action → 생성 모듈 (현재는 RAG/Agent fallback)
+    - marketing_counsel → RAG 또는 Agent(RAG tool)
+    - doc_rag → RAG 또는 Agent(RAG tool)
     """
 
     def __init__(
@@ -508,6 +589,7 @@ class SmallBizConsultant:
         llm_model: str = LLM_MODEL,
         use_reranker: bool = False,
         verbose: bool = True,
+        rag_via_agent: bool = True,
     ):
         from langchain_openai import ChatOpenAI
 
@@ -535,6 +617,7 @@ class SmallBizConsultant:
         self.intent_router = IntentRouter()
         self.slot_checker = SlotChecker()
         self.verbose = verbose
+        self.rag_via_agent = rag_via_agent
 
         # 현재 질문 저장 (슬롯 채워진 후 재실행용)
         self.pending_query: Optional[str] = None
@@ -899,14 +982,20 @@ class SmallBizConsultant:
 
         elif routing == "agent":
             # TREND_WEB: Agent (웹 검색)
-            result = self.agent.run(query, user_context)
+            result = self.agent.run(query, user_context, tool_mode="web+rag")
             result["method"] = "agent"
             result["intent"] = intent
             return result
 
         elif routing == "generator":
-            # TASK_ACTION: 생성 작업 (현재는 RAG로 fallback)
+            # TASK_ACTION: 생성 작업 (현재는 RAG/Agent fallback)
             # TODO: 별도 생성 모듈 연결
+            if self.rag_via_agent:
+                result = self.agent.run(query, user_context, tool_mode="rag_only")
+                result["method"] = "agent_rag"
+                result["intent"] = intent
+                return result
+
             filter_kwargs = self._build_filter(user_context, intent)
             result = self.rag.query(
                 question=query,
@@ -920,6 +1009,12 @@ class SmallBizConsultant:
 
         else:
             # MARKETING_COUNSEL, DOC_RAG: RAG
+            if self.rag_via_agent:
+                result = self.agent.run(query, user_context, tool_mode="rag_only")
+                result["method"] = "agent_rag"
+                result["intent"] = intent
+                return result
+
             filter_kwargs = self._build_filter(user_context, intent)
             result = self.rag.query(
                 question=query,

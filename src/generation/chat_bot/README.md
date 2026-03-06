@@ -24,18 +24,27 @@
 └─────────────────────────────────────────────────────────────┘
                             ↓
 ┌─────────────────────────────────────────────────────────────┐
-│                 IntentRouter (LangChain)                     │
-│         "트렌드" → Agent | 기타 → RAG                        │
+│              SmallBizConsultant (IntentRouter)               │
+│   chitchat → LLM | trend_web → Agent | 기타 → Agent/RAG     │
+└─────────────────────────────────────────────────────────────┘
+                            ↓
+┌─────────────────────────────────────────────────────────────┐
+│                   TrendAgent (Tool Calling)                  │
+│                                                              │
+│   tool_mode="web+rag"  → web_search + rag_search            │
+│   tool_mode="rag_only" → rag_search only                    │
+│   tool_mode="web_only" → web_search only                    │
+│   tool_mode="auto"     → LLM이 도구 선택                     │
 └─────────────────────────────────────────────────────────────┘
             ↓                    ↓
     ┌──────────────┐    ┌──────────────┐
-    │     RAG      │    │    Agent     │
-    │   (Chroma)   │    │   (ReAct)    │
-    │   + E5 임베딩 │    │  + Tools     │
+    │  rag_search  │    │  web_search  │
+    │   (Chroma)   │    │  (Tavily/    │
+    │   + E5 임베딩 │    │  DuckDuckGo) │
     └──────────────┘    └──────────────┘
             ↓                    ↓
             └──────────────┬─────┘
-            ↓
+                           ↓
 ┌─────────────────────────────────────────────────────────────┐
 │                    Self-Refine (LangChain)                   │
 │              초안 → 비평 → 개선 (점수 < 7점 시)               │
@@ -43,7 +52,7 @@
                             ↓
 ┌─────────────────────────────────────────────────────────────┐
 │                       최종 답변                               │
-│              + method + sources + memory                     │
+│          method: agent | agent_rag | rag | llm              │
 └─────────────────────────────────────────────────────────────┘
 ```
 
@@ -162,31 +171,33 @@ chain = RetrievalQA.from_chain_type(
 
 **Agent 구조:**
 ```python
-from langchain.agents import AgentExecutor, create_react_agent
-from langchain.tools import Tool
+from langchain_openai import ChatOpenAI
+from chat_bot.agent.agent import TrendAgent, SmallBizConsultant
 
-# Tools 정의
-tools = [
-    Tool(
-        name="web_search",
-        func=web_search,
-        description="최신 트렌드, 뉴스 검색에 사용"
-    ),
-    Tool(
-        name="rag_search",
-        func=rag_search,
-        description="소상공인 마케팅 사례 검색에 사용"
-    ),
-]
+# TrendAgent: Tool Calling 기반 Agent
+agent = TrendAgent(llm_model="gpt-4o", verbose=True)
 
-# ReAct Agent 생성
-agent = create_react_agent(llm, tools, prompt)
-agent_executor = AgentExecutor(agent=agent, tools=tools)
+# tool_mode 옵션으로 검색 전략 제어
+result = agent.run(
+    query="요즘 카페 마케팅 트렌드",
+    user_context=user_ctx,
+    tool_mode="web+rag",  # auto, web+rag, rag_only, web_only, none
+)
 ```
 
+**tool_mode 옵션:**
+| 모드 | 설명 |
+|------|------|
+| `auto` | LLM이 도구 사용 여부 자동 결정 (기본값) |
+| `web+rag` | 웹 검색 + RAG 사례 검색 병행 |
+| `rag_only` | RAG 사례 검색만 사용 |
+| `web_only` | 웹 검색만 사용 |
+| `none` | 도구 없이 LLM 직접 응답 |
+
 **Agent 사용 시점:**
-- "요즘", "최근", "트렌드" 키워드 포함
-- 실시간 정보 필요 시
+- "요즘", "최근", "트렌드" 키워드 포함 → `web+rag`
+- 마케팅 조언/사례 질문 → `rag_only` (Agent 경유)
+- 실시간 정보 필요 시 → `web_only`
 
 ---
 
@@ -227,14 +238,30 @@ self_refine = SequentialChain(
 from chat_bot.agent.agent import SmallBizConsultant
 from chat_bot.rag.prompts import UserContext
 
-consultant = SmallBizConsultant()
+# rag_via_agent=True: RAG 쿼리도 Agent를 통해 처리 (일관된 출력 형식)
+consultant = SmallBizConsultant(rag_via_agent=True)
 
 result = consultant.consult(
     query="요즘 카페 SNS 트렌드 알려줘",
     user_context=UserContext(industry="cafe", location="강남"),
 )
-print(result["method"])  # agent 또는 rag
+print(result["method"])  # agent, agent_rag, rag, llm
 print(result["answer"])
+```
+
+**라우팅 흐름:**
+```
+┌─────────────────────────────────────────────────────────────┐
+│                    SmallBizConsultant                        │
+├─────────────────────────────────────────────────────────────┤
+│  chitchat        → LLM 직접 응답                             │
+│  trend_web       → Agent (tool_mode="web+rag")              │
+│  task_action     → Agent (tool_mode="rag_only") *           │
+│  marketing_counsel → Agent (tool_mode="rag_only") *         │
+│  doc_rag         → Agent (tool_mode="rag_only") *           │
+├─────────────────────────────────────────────────────────────┤
+│  * rag_via_agent=False 시 RAG 직접 호출                      │
+└─────────────────────────────────────────────────────────────┘
 ```
 
 ---
@@ -270,18 +297,22 @@ from chat_bot.rag.prompts import UserContext
 
 user_ctx = UserContext(industry="cafe", location="강남", budget=300000, goal="신규 고객 유치")
 
-# RAG only
+# RAG only (직접 호출)
 rag = SmallBizRAG()
 rag_result = rag.query("카페 신메뉴 홍보 방법", user_context=user_ctx)
 print(rag_result["answer"])
 
-# 트렌드 질문 (Agent)
+# 트렌드 질문 (Agent + 웹/RAG 병행)
 agent = TrendAgent()
-trend_result = agent.run("요즘 유행하는 카페 마케팅", user_context=user_ctx)
+trend_result = agent.run("요즘 유행하는 카페 마케팅", user_context=user_ctx, tool_mode="web+rag")
 print(trend_result["answer"])
 
-# 의도별 라우팅
-consultant = SmallBizConsultant()
+# RAG를 Agent로 실행 (일관된 출력 형식)
+rag_via_agent = agent.run("카페 인스타 마케팅 사례", user_context=user_ctx, tool_mode="rag_only")
+print(rag_via_agent["answer"])
+
+# 의도별 라우팅 (통합 시스템)
+consultant = SmallBizConsultant(rag_via_agent=True)  # RAG도 Agent 경유
 print(consultant.consult("2024년 네이버/인스타 예산 배분 추천"))
 ```
 
@@ -317,8 +348,8 @@ uvicorn main:app --host 0.0.0.0 --port 9000
 |--------|------|------|
 | `SmallBizRAG` | `rag/chain.py` | Chroma + LangChain RAG 파이프라인 |
 | `PromptBuilder` / `IntentRouter` | `rag/prompts.py` | 태스크 분류 + 프롬프트 조립 |
-| `TrendAgent` | `agent/agent.py` | 웹 검색 + RAG 사례 통합 에이전트 |
-| `SmallBizConsultant` | `agent/agent.py` | 의도 기반 라우팅(RAG/Agent) |
+| `TrendAgent` | `agent/agent.py` | Tool Calling 기반 Agent (tool_mode로 검색 전략 제어) |
+| `SmallBizConsultant` | `agent/agent.py` | 의도 기반 라우팅 (rag_via_agent 옵션으로 Agent 경유 지원) |
 | `SelfRefiner` | `refine/self_refine.py` | Self-Refine 실험 체인 |
 
 ---
@@ -389,4 +420,4 @@ chat_bot/
 - 운영 비용: 월 1만 쿼리 **$16** (매우 저렴)
 - 평가 완료: 200개 쿼리 종합 테스트
 
-**최종 업데이트**: 2026-01-27
+**최종 업데이트**: 2026-03-06
