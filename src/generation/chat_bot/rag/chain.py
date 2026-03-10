@@ -34,7 +34,7 @@ from .prompts import PromptBuilder, UserContext, IntentRouter
 # --------------------------------------------
 BASE_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = BASE_DIR.parent
-DATA_DIR = PROJECT_ROOT / "data"
+DATA_DIR = PROJECT_ROOT / "data" / "processed"
 VECTORSTORE_DIR = DATA_DIR / "vectorstore" / "chroma_db"
 EMBEDDING_MODEL = "intfloat/multilingual-e5-large"
 
@@ -239,22 +239,25 @@ class SmallBizRAG:
         use_reranker: bool = False,
     ):
         import chromadb
-        from langchain_community.vectorstores import Chroma
+        from langchain_chroma import Chroma
         from langchain_openai import ChatOpenAI
 
-        # 벡터스토어 로드 (chromadb client 직접 생성)
+        # 벡터스토어 로드
         print("벡터스토어 로드 중...")
         self.embeddings = E5Embeddings()
 
-        # chromadb PersistentClient로 기존 DB 연결
-        chroma_client = chromadb.PersistentClient(path=str(vectorstore_dir))
-
         self.vectorstore = Chroma(
-            client=chroma_client,
+            persist_directory=str(vectorstore_dir),
             embedding_function=self.embeddings,
             collection_name="smallbiz_places",
+            create_collection_if_not_exists=False,
         )
-        print(f"  로드 완료: {self.vectorstore._collection.count()}개 문서")
+        # 문서 수 확인 (langchain_chroma 호환)
+        try:
+            doc_count = len(self.vectorstore.get()["ids"])
+        except Exception:
+            doc_count = "알 수 없음"
+        print(f"  로드 완료: {doc_count}개 문서")
 
         # LLM 초기화
         self.llm = ChatOpenAI(

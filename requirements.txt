@@ -68,7 +68,7 @@ scikit-image==0.25.2  # 이미지 품질 분석
 rembg==2.0.69  # 배경 제거 (향후 전처리 노드)
 
 # ==================== Utilities ====================
-huggingface-hub==1.2.4
+huggingface-hub>=0.20.0,<1.0  # transformers 호환성
 requests==2.32.5
 tqdm==4.67.1
 
