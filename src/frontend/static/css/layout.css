@@ -1,0 +1,66 @@
+/* 기본 레이아웃 */
+body {
+    font-family: var(--font-family, 'IBM Plex Sans KR', 'Pretendard', 'Apple SD Gothic Neo', sans-serif);
+    background: var(--color-background, #f8f9fa);
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    min-height: 100dvh;
+    overflow: hidden;
+    font-size: var(--font-size-base, 15px);
+}
+
+/* 헤더 */
+header {
+    background: var(--color-white, white);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    position: relative;
+    z-index: 10;
+}
+
+.header-inner {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-weight: bold;
+    color: var(--color-primary, #4F46E5);
+    font-size: var(--font-size-xl, 1.25rem);
+}
+
+.logo-button {
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+}
+
+/* 메인 컨테이너 */
+.main-container {
+    flex: 1;
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    overflow: hidden;
+    min-height: 0;
+}
+
+.main-container.hidden {
+    display: none;
+}
+
+.chat-container {
+    width: 100%;
+    background: var(--color-white, white);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+    min-height: 0;
+}
