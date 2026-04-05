@@ -1,0 +1,301 @@
+{
+  "model_name": "gpt-4o-mini",
+  "timestamp": "2026-03-19 10:03:42",
+  "summary": {
+    "total_cases": 5,
+    "task_accuracy": 0.8,
+    "intent_accuracy": 0.6,
+    "avg_keyword_coverage": 0.8,
+    "avg_latency_ms": 8829.703140258789,
+    "total_tokens": 3211,
+    "estimated_cost_usd": 0.0017960999999999997
+  },
+  "results": [
+    {
+      "test_id": "STR-001",
+      "query": "신메뉴 출시했는데 예산 30만 원으로 인스타그램/네이버 어디에 얼마씩 집행하면 좋을까?",
+      "predicted_task": "strategy",
+      "predicted_intent": "trend_web",
+      "expected_task": "strategy",
+      "expected_intent": "marketing_counsel",
+      "task_correct": true,
+      "intent_correct": false,
+      "answer": "## 현재 상황\n강남 지역 카페에서 신메뉴를 출시했으며, 마케팅 예산은 30만 원입니다.\n\n## 실행\n1) **인스타그램 광고**: 15만 원을 활용해 지역 타겟팅 광고를 집행합니다. 신메뉴 이미지와 간단한 소개를 포함합니다.\n2) **인스타그램 협업**: 지역 인플루언서와 협업하여 신메뉴 리뷰 콘텐츠를 제작합니다. \n3) **네이버 블로그 체험단**: 15만 원으로 체험단을 모집해 리뷰를 유도합니다.\n\n## 주의사항\n1) 인스타그램 광고는 타겟 설정이 중요하므로, 연령대와 관심사를 정확히 설정합니다.\n2) 체험단 모집 시, 실제 방문 후기를 유도하도록 조건을 명시합니다.\n\n## 다음 단계\n1) 인스타그램 광고 성과를 1주일 간격으로 분석합니다.\n2) 인플루언서와의 협업 결과를 모니터링하고 피드백을 수집합니다.\n3) 네이버 블로그 리뷰 내용을 SNS에 재활용할 방법을 고려합니다.",
+      "answer_length": 441,
+      "keywords_found": [
+        "예산",
+        "인스타그램",
+        "네이버"
+      ],
+      "keywords_missing": [
+        "배분"
+      ],
+      "keyword_coverage": 0.75,
+      "latency_ms": 10791.773080825806,
+      "input_tokens": 76,
+      "output_tokens": 640,
+      "total_tokens": 716,
+      "num_docs_retrieved": 5,
+      "sources": [
+        {
+          "title": "이너프레임 신정호수점",
+          "location": "아산",
+          "industry": "cafe",
+          "rating": 4.0
+        },
+        {
+          "title": "차이니즈퀴진유 용인본점",
+          "location": "용인",
+          "industry": "restaurant",
+          "rating": 3.8
+        },
+        {
+          "title": "쉐프가수최영현의취팔러마",
+          "location": "용인",
+          "industry": "restaurant",
+          "rating": 3.8
+        },
+        {
+          "title": "화고 흑돼지 신시가지점",
+          "location": "서귀포",
+          "industry": "restaurant",
+          "rating": 4.76
+        },
+        {
+          "title": "이가네흑돼지",
+          "location": "용인",
+          "industry": "restaurant",
+          "rating": 3.8
+        }
+      ]
+    },
+    {
+      "test_id": "STR-002",
+      "query": "쿠폰 없이도 재방문 늘릴 만한 리텐션 캠페인 아이디어 알려줘",
+      "predicted_task": "strategy",
+      "predicted_intent": "doc_rag",
+      "expected_task": "strategy",
+      "expected_intent": "marketing_counsel",
+      "task_correct": true,
+      "intent_correct": false,
+      "answer": "### 현재 상황\n강남 지역의 카페에서 신메뉴를 출시했으며, 재방문을 유도할 리텐션 캠페인을 고민 중입니다. \n\n### 실행\n1) **인스타그램 스토리 활용**: 신메뉴와 매장 분위기를 강조하는 콘텐츠를 스토리로 꾸준히 업로드. 소비자와의 소통 활성화.\n2) **틱톡 챌린지**: 신메뉴를 주제로 한 틱톡 챌린지를 통해 소비자 참여 유도.\n3) **네이버 블로그 포스팅**: 신메뉴 체험 후기를 블로그에 포스팅하여 검색 노출 증가.\n\n### 주의사항\n1) 콘텐츠는 항상 신메뉴의 매력을 강조해야 합니다.\n2) 소비자 피드백에 빠르게 대응하여 긍정적인 이미지를 유지하세요.\n\n### 다음 단계\n1) 인스타그램 스토리 게시 계획 수립.\n2) 틱톡 챌린지 주제와 참여 방법 정리.\n3) 블로그 포스팅을 위한 키워드 조사 및 계획.",
+      "answer_length": 405,
+      "keywords_found": [
+        "재방문",
+        "리텐션",
+        "캠페인"
+      ],
+      "keywords_missing": [],
+      "keyword_coverage": 1.0,
+      "latency_ms": 7147.147178649902,
+      "input_tokens": 54,
+      "output_tokens": 580,
+      "total_tokens": 634,
+      "num_docs_retrieved": 5,
+      "sources": [
+        {
+          "title": "13%",
+          "location": "군산",
+          "industry": "cafe",
+          "rating": 4.0
+        },
+        {
+          "title": "오지오커피",
+          "location": "강서",
+          "industry": "cafe",
+          "rating": 4.0
+        },
+        {
+          "title": "개념포차바다다",
+          "location": "광주",
+          "industry": "restaurant",
+          "rating": 4.0
+        },
+        {
+          "title": "슬리피타운",
+          "location": "둔산",
+          "industry": "cafe",
+          "rating": 4.63
+        },
+        {
+          "title": "파티세리소신",
+          "location": "유성",
+          "industry": "cafe",
+          "rating": 4.0
+        }
+      ]
+    },
+    {
+      "test_id": "STR-003",
+      "query": "우리 카페 인스타 팔로워가 100명인데 어떻게 늘려야 해?",
+      "predicted_task": "strategy",
+      "predicted_intent": "marketing_counsel",
+      "expected_task": "strategy",
+      "expected_intent": "marketing_counsel",
+      "task_correct": true,
+      "intent_correct": true,
+      "answer": "### 현재 상황\n강남 지역의 카페로, 현재 인스타그램 팔로워는 100명입니다. 팔로워 수를 효과적으로 늘리는 방안을 찾고 있습니다.\n\n### 실행\n1) **인스타그램 릴스 제작**: 트렌디한 음악과 신메뉴를 활용해 짧고 매력적인 영상을 제작합니다.\n2) **틱톡 협업**: 로컬 인플루언서와 협업하여 카페 방문기를 공유합니다.\n3) **해시태그 캠페인**: 지역 및 카페 관련 인기 해시태그를 사용해 노출을 극대화합니다.\n\n### 주의사항\n1) 과도한 해시태그 사용은 피하세요.\n2) 일관된 브랜드 이미지를 유지하세요.\n\n### 다음 단계\n1) 릴스 영상 제작 아이디어를 구상합니다.\n2) 지역 인플루언서 리스트를 만듭니다.\n3) 관련 해시태그를 조사합니다.",
+      "answer_length": 369,
+      "keywords_found": [
+        "인스타",
+        "팔로워",
+        "늘리"
+      ],
+      "keywords_missing": [],
+      "keyword_coverage": 1.0,
+      "latency_ms": 8908.719301223755,
+      "input_tokens": 47,
+      "output_tokens": 526,
+      "total_tokens": 573,
+      "num_docs_retrieved": 5,
+      "sources": [
+        {
+          "title": "카페13피트",
+          "location": "용인",
+          "industry": "cafe",
+          "rating": 3.8
+        },
+        {
+          "title": "사루",
+          "location": "강릉",
+          "industry": "cafe",
+          "rating": 3.8
+        },
+        {
+          "title": "자투라",
+          "location": "김포",
+          "industry": "cafe",
+          "rating": 3.8
+        },
+        {
+          "title": "카페888",
+          "location": "용인",
+          "industry": "cafe",
+          "rating": 3.8
+        },
+        {
+          "title": "가혜리",
+          "location": "김포",
+          "industry": "cafe",
+          "rating": 4.5
+        }
+      ]
+    },
+    {
+      "test_id": "STR-004",
+      "query": "배달 앱 광고 집행하려는데 배민과 쿠팡이츠 중 어디가 효율적일까?",
+      "predicted_task": "recommend",
+      "predicted_intent": "marketing_counsel",
+      "expected_task": "strategy",
+      "expected_intent": "marketing_counsel",
+      "task_correct": false,
+      "intent_correct": true,
+      "answer": "### 한눈에 보기\n배달 앱 광고 집행 시, 지역적 특성과 매장 스타일에 맞춰 배민을 추천합니다. 다양한 리뷰와 방문자 피드백을 통해 배민에서의 노출이 더 효과적일 가능성을 고려합니다.\n\n### 추천 매장\n1) **쉐프가수최영현의취팔러마** - 방문자 리뷰와 블로그 리뷰가 많아, 배달 앱에서의 노출과 고객 피드백을 효과적으로 활용\n2) **차이니즈퀴진유 용인본점** - 신선한 재료 강조, 배달 앱에서 신메뉴 홍보에 적합\n\n### 방문 팁\n- **쉐프가수최영현의취팔러마**: 휠체어 출입 가능, 다양한 중식 메뉴를 경험할 수 있는 저녁 시간대 방문 추천\n- **차이니즈퀴진유 용인본점**: 신선한 요리를 강조한 점심 시간대 방문 추천, 휠체어 출입 가능",
+      "answer_length": 366,
+      "keywords_found": [
+        "배달",
+        "배민"
+      ],
+      "keywords_missing": [
+        "쿠팡이츠",
+        "효율"
+      ],
+      "keyword_coverage": 0.5,
+      "latency_ms": 7984.717130661011,
+      "input_tokens": 58,
+      "output_tokens": 537,
+      "total_tokens": 595,
+      "num_docs_retrieved": 5,
+      "sources": [
+        {
+          "title": "카페댕스",
+          "location": "용인",
+          "industry": "cafe",
+          "rating": 4.55
+        },
+        {
+          "title": "쉐프가수최영현의취팔러마",
+          "location": "용인",
+          "industry": "restaurant",
+          "rating": 3.8
+        },
+        {
+          "title": "차이니즈퀴진유 용인본점",
+          "location": "용인",
+          "industry": "restaurant",
+          "rating": 3.8
+        },
+        {
+          "title": "잔잔 범계역점",
+          "location": "안양",
+          "industry": "restaurant",
+          "rating": 4.33
+        },
+        {
+          "title": "정발가옥 밤리단길본점",
+          "location": "일산",
+          "industry": "restaurant",
+          "rating": 3.8
+        }
+      ]
+    },
+    {
+      "test_id": "STR-005",
+      "query": "오픈한 지 1개월 된 카페인데 초기 마케팅 어떻게 시작해야 할까?",
+      "predicted_task": "strategy",
+      "predicted_intent": "marketing_counsel",
+      "expected_task": "strategy",
+      "expected_intent": "marketing_counsel",
+      "task_correct": true,
+      "intent_correct": true,
+      "answer": "### 현재 상황\n강남에 위치한 오픈한 지 1개월 된 카페로, 초기 마케팅 전략이 필요합니다.\n\n### 실행\n1) **인스타그램 릴스 및 스토리**: 매장 내 분위기와 신메뉴를 짧고 매력적으로 소개하여 주목도를 높입니다.\n2) **틱톡 챌린지**: 젊은 층을 타겟으로 한 간단한 참여형 콘텐츠를 기획해 자연스러운 바이럴 효과를 노립니다.\n3) **네이버 블로그 체험단**: 로컬 블로거와 협업해 상세한 매장 리뷰와 메뉴 소개를 통해 신뢰도를 쌓습니다.\n\n### 주의사항\n1) 과도한 예산 지출을 피하고, ROI를 지속적으로 모니터링합니다.\n2) 모든 콘텐츠는 브랜드 이미지와 일관성을 유지해야 합니다.\n\n### 다음 단계\n1) 매주 팔로워 및 조회수 증가 추이를 점검합니다.\n2) 고객 피드백을 수집해 신메뉴 개선에 반영합니다.\n3) 주기적인 콘텐츠 업데이트로 지속적인 관심을 유도합니다.",
+      "answer_length": 441,
+      "keywords_found": [
+        "오픈",
+        "초기",
+        "마케팅"
+      ],
+      "keywords_missing": [
+        "시작"
+      ],
+      "keyword_coverage": 0.75,
+      "latency_ms": 9316.159009933472,
+      "input_tokens": 55,
+      "output_tokens": 638,
+      "total_tokens": 693,
+      "num_docs_retrieved": 5,
+      "sources": [
+        {
+          "title": "카페 툇마루",
+          "location": "강릉",
+          "industry": "cafe",
+          "rating": 4.3
+        },
+        {
+          "title": "카페 호기심",
+          "location": "마포",
+          "industry": "cafe",
+          "rating": 3.8
+        },
+        {
+          "title": "Uig",
+          "location": "망원",
+          "industry": "cafe",
+          "rating": 3.5
+        },
+        {
+          "title": "카페13피트",
+          "location": "용인",
+          "industry": "cafe",
+          "rating": 3.8
+        },
+        {
+          "title": "카페몽몽",
+          "location": "제주시",
+          "industry": "cafe",
+          "rating": 4.75
+        }
+      ]
+    }
+  ]
+}

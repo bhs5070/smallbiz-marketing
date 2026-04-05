@@ -1,0 +1,183 @@
+{
+  "model_name": "gpt-4o-mini",
+  "timestamp": "2026-03-18 23:44:17",
+  "summary": {
+    "total_cases": 3,
+    "task_accuracy": 0.6666666666666666,
+    "intent_accuracy": 0.0,
+    "avg_keyword_coverage": 1.0,
+    "avg_latency_ms": 6012.440760930379,
+    "total_tokens": 1884,
+    "estimated_cost_usd": 0.0010840499999999998
+  },
+  "results": [
+    {
+      "test_id": "REC-001",
+      "query": "강남에서 분위기 좋은 카페 추천해줘",
+      "predicted_task": "recommend",
+      "predicted_intent": "stats_query",
+      "expected_task": "recommend",
+      "expected_intent": "doc_rag",
+      "task_correct": true,
+      "intent_correct": false,
+      "answer": "1) 한눈에 보기: 강남에서 분위기 좋은 카페를 찾고 있다면, 독특한 인테리어와 다양한 디저트를 제공하는 매장에서 여유로운 시간을 즐길 수 있습니다.\n\n2) 추천 매장:\n   - 포피엠커피 - 갤러리 같은 공간에서 여유로운 시간\n   - 카페 공명 신사 가로수길점 - 크리스마스 감성 가득한 베이커리 카페\n\n3) 방문 팁:\n   - 포피엠커피: 평일 낮 시간대에 방문하면 비교적 조용한 분위기를 즐길 수 있습니다. 인기 있는 디저트를 사전에 예약하면 좋습니다.\n   - 카페 공명 신사 가로수길점: 2층과 3층 좌석을 활용해 다양한 풍경을 감상하세요. 크리스마스 시즌에는 특별한 장식을 기대할 수 있습니다.",
+      "answer_length": 339,
+      "keywords_found": [
+        "강남",
+        "카페",
+        "추천"
+      ],
+      "keywords_missing": [],
+      "keyword_coverage": 1.0,
+      "latency_ms": 6970.959186553955,
+      "input_tokens": 32,
+      "output_tokens": 498,
+      "total_tokens": 530,
+      "num_docs_retrieved": 5,
+      "sources": [
+        {
+          "title": "카페포엠",
+          "location": "강남",
+          "industry": "cafe",
+          "rating": 3.5
+        },
+        {
+          "title": "포피엠커피",
+          "location": "강남",
+          "industry": "cafe",
+          "rating": 4.55
+        },
+        {
+          "title": "카페 공명 신사 가로수길점",
+          "location": "강남",
+          "industry": "cafe",
+          "rating": 3.8
+        },
+        {
+          "title": "카페 로얄마카롱 신사역점",
+          "location": "강남",
+          "industry": "cafe",
+          "rating": 4.5
+        },
+        {
+          "title": "세젤커피",
+          "location": "강남",
+          "industry": "cafe",
+          "rating": 3.5
+        }
+      ]
+    },
+    {
+      "test_id": "REC-002",
+      "query": "홍대 근처 데이트하기 좋은 맛집 알려줘",
+      "predicted_task": "general",
+      "predicted_intent": "stats_query",
+      "expected_task": "recommend",
+      "expected_intent": "doc_rag",
+      "task_correct": false,
+      "intent_correct": false,
+      "answer": "데이트하기 좋은 홍대 맛집을 찾고 계시다면, 분위기와 메뉴 모두 만족할 만한 곳을 추천드립니다. 다양한 요리와 독특한 인테리어로 특별한 시간을 보낼 수 있습니다.\n\n1) **다양한 메뉴**: 한식, 양식, 퓨전요리 등 다양한 메뉴가 있는 식당을 선택하면 서로의 취향을 맞추기 좋습니다. 특히 한국식 바비큐나 이탈리안 레스토랑이 인기가 많습니다.\n\n2) **인스타그램 활용**: 홍대 지역은 인스타그램에서 인기 있는 매장이 많습니다. 검색 시 #홍대맛집 #데이트코스 등을 활용하여 실시간 리뷰와 사진을 참고하면 좋습니다.\n\n3) **분위기 있는 인테리어**: 이국적인 분위기나 아늑한 공방 스타일의 인테리어를 가진 곳은 데이트 경험을 더욱 특별하게 만듭니다.\n\n4) **평일 예약 권장**: 홍대는 주말에 붐비는 지역이므로, 평일 예약을 통해 보다 여유로운 식사를 즐길 수 있습니다.\n\n참고 사례: 특정 매장은 언급하지 않지만, 인스타그램에서 인기 있는 홍대 맛집을 검색해보세요.",
+      "answer_length": 491,
+      "keywords_found": [
+        "홍대",
+        "맛집",
+        "데이트"
+      ],
+      "keywords_missing": [],
+      "keyword_coverage": 1.0,
+      "latency_ms": 5071.527004241943,
+      "input_tokens": 34,
+      "output_tokens": 740,
+      "total_tokens": 774,
+      "num_docs_retrieved": 5,
+      "sources": [
+        {
+          "title": "왕소야 홍대점",
+          "location": "마포",
+          "industry": "restaurant",
+          "rating": 3.5
+        },
+        {
+          "title": "티엔미미 홍대점",
+          "location": "마포",
+          "industry": "restaurant",
+          "rating": 3.8
+        },
+        {
+          "title": "용왕포차 홍대연남점",
+          "location": "마포",
+          "industry": "restaurant",
+          "rating": 3.5
+        },
+        {
+          "title": "코코로카라",
+          "location": "연남",
+          "industry": "cafe",
+          "rating": 4.53
+        },
+        {
+          "title": "카페 공명 홍대점",
+          "location": "마포",
+          "industry": "cafe",
+          "rating": 4.3
+        }
+      ]
+    },
+    {
+      "test_id": "REC-003",
+      "query": "신사동에서 작업하기 좋은 카페 어디 있어?",
+      "predicted_task": "recommend",
+      "predicted_intent": "stats_query",
+      "expected_task": "recommend",
+      "expected_intent": "doc_rag",
+      "task_correct": true,
+      "intent_correct": false,
+      "answer": "1) 한눈에 보기: 신사동에서 작업하기 좋은 카페는 편안한 좌석과 조용한 분위기를 제공하는 곳을 추천합니다. 다양한 디저트와 음료로 긴 시간을 보내기에 적합합니다.\n\n2) 추천 매장:\n   - **카페 로얄마카롱 신사역점** - 다양한 디저트와 편안한 분위기 제공\n   - **카페 공명 신사 가로수길점** - 베이커리와 조용한 공간에서의 작업 환경\n\n3) 방문 팁:\n   - **카페 로얄마카롱 신사역점**: 오전 시간대에 방문하면 더 조용한 환경에서 작업 가능. 다양한 마카롱과 커피 메뉴를 활용해보세요.\n   - **카페 공명 신사 가로수길점**: 2층이나 3층에 위치한 좌석은 비교적 한적하여 집중도 높은 작업 가능. 크리스마스 감성의 베이커리 메뉴도 시도해보세요.",
+      "answer_length": 376,
+      "keywords_found": [
+        "신사동",
+        "카페",
+        "작업"
+      ],
+      "keywords_missing": [],
+      "keyword_coverage": 1.0,
+      "latency_ms": 5994.836091995239,
+      "input_tokens": 37,
+      "output_tokens": 543,
+      "total_tokens": 580,
+      "num_docs_retrieved": 5,
+      "sources": [
+        {
+          "title": "카페 로얄마카롱 신사역점",
+          "location": "강남",
+          "industry": "cafe",
+          "rating": 4.5
+        },
+        {
+          "title": "달콤한율작업실",
+          "location": "인천",
+          "industry": "cafe",
+          "rating": 4.97
+        },
+        {
+          "title": "카페 공명 신사 가로수길점",
+          "location": "강남",
+          "industry": "cafe",
+          "rating": 3.8
+        },
+        {
+          "title": "워크룸커피",
+          "location": "대전",
+          "industry": "cafe",
+          "rating": 4.0
+        },
+        {
+          "title": "낫배드커피 한남",
+          "location": "이태원",
+          "industry": "cafe",
+          "rating": 3.5
+        }
+      ]
+    }
+  ]
+}

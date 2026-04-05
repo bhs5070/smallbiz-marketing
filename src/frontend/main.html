@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shoppie</title>
+    <link rel="icon" type="image/png" sizes="16x16" href="/static/favicon.png">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+
+    <!-- CSS 모듈 -->
+    <link rel="stylesheet" href="/static/css/variables.css">
+    <link rel="stylesheet" href="/static/css/layout.css">
+    <link rel="stylesheet" href="/static/main.css?v=20260320workflowfix1">
+</head>
+
+<body>
+    <!-- 온보딩 화면 -->
+    <div id="onboarding-screen" class="onboarding-screen">
+        <!-- 플로팅 아이콘들 (카페/베이커리/음식점 테마) -->
+        <div class="floating-icons" aria-hidden="true">
+            <!-- Row 1: 커피잔, 도넛, 케이크, 크루아상, 머그잔, 접시, 빵 -->
+            <div class="floating-icon" style="left: 5%; top: 8%; animation-delay: 0s; animation-duration: 2.5s;">
+                <svg viewBox="0 0 64 64" fill="none"><!-- 커피잔 -->
+                    <rect x="18" y="24" width="22" height="20" rx="3" fill="#3B82F6" opacity="0.18"/>
+                    <path d="M40 30 Q48 30 48 36 Q48 42 40 42" stroke="#60A5FA" stroke-width="2.5" opacity="0.2" fill="none"/>
+                    <path d="M22 20 Q24 16 29 18 Q34 16 36 20" stroke="#60A5FA" stroke-width="2" opacity="0.15" fill="none"/>
+                    <rect x="16" y="44" width="26" height="3" rx="1.5" fill="#2563EB" opacity="0.15"/>
+                </svg>
+            </div>
+            <div class="floating-icon" style="left: 18%; top: 16%; animation-delay: 0.8s; animation-duration: 3s;">
+                <svg viewBox="0 0 64 64" fill="none"><!-- 도넛 -->
+                    <circle cx="32" cy="32" r="16" fill="#3B82F6" opacity="0.18"/>
+                    <circle cx="32" cy="32" r="7" fill="#ffffff" opacity="0.25"/>
+                    <circle cx="26" cy="26" r="2" fill="#60A5FA" opacity="0.2"/>
+                    <circle cx="38" cy="28" r="2" fill="#2563EB" opacity="0.15"/>
+                    <circle cx="34" cy="40" r="2" fill="#60A5FA" opacity="0.18"/>
+                </svg>
+            </div>
+            <div class="floating-icon" style="left: 32%; top: 6%; animation-delay: 1.5s; animation-duration: 2.8s;">
+                <svg viewBox="0 0 64 64" fill="none"><!-- 케이크 -->
+                    <rect x="18" y="32" width="28" height="16" rx="2" fill="#3B82F6" opacity="0.18"/>
+                    <rect x="16" y="28" width="32" height="6" rx="3" fill="#60A5FA" opacity="0.18"/>
+                    <rect x="30" y="18" width="4" height="10" rx="2" fill="#2563EB" opacity="0.15"/>
+                    <circle cx="32" cy="16" r="3" fill="#60A5FA" opacity="0.2"/>
+                </svg>
+            </div>
+            <div class="floating-icon" style="left: 48%; top: 12%; animation-delay: 0.3s; animation-duration: 3.2s;">
+                <svg viewBox="0 0 64 64" fill="none"><!-- 크루아상 -->
+                    <path d="M16 38 Q20 24 32 22 Q44 24 48 38 Q40 42 32 40 Q24 42 16 38Z" fill="#3B82F6" opacity="0.18"/>
+                    <path d="M22 36 Q27 30 32 28 Q37 30 42 36" stroke="#60A5FA" stroke-width="1.5" opacity="0.15" fill="none"/>
+                    <path d="M26 34 Q29 30 32 29 Q35 30 38 34" stroke="#2563EB" stroke-width="1.5" opacity="0.12" fill="none"/>
+                </svg>
+            </div>
+            <div class="floating-icon" style="left: 62%; top: 9%; animation-delay: 2s; animation-duration: 2.6s;">
+                <svg viewBox="0 0 64 64" fill="none"><!-- 머그잔 -->
+                    <rect x="16" y="22" width="24" height="24" rx="4" fill="#2563EB" opacity="0.18"/>
+                    <path d="M40 28 Q50 28 50 34 Q50 40 40 40" stroke="#60A5FA" stroke-width="2.5" opacity="0.2" fill="none"/>
+                    <rect x="14" y="46" width="28" height="3" rx="1.5" fill="#3B82F6" opacity="0.12"/>
+                </svg>
+            </div>
+            <div class="floating-icon" style="left: 76%; top: 14%; animation-delay: 1.2s; animation-duration: 2.9s;">
+                <svg viewBox="0 0 64 64" fill="none"><!-- 접시+포크 -->
+                    <ellipse cx="32" cy="38" rx="18" ry="8" fill="#3B82F6" opacity="0.18"/>
+                    <ellipse cx="32" cy="38" rx="12" ry="5" fill="#60A5FA" opacity="0.1"/>
+                    <line x1="14" y1="18" x2="14" y2="42" stroke="#60A5FA" stroke-width="2" opacity="0.15"/>
+                    <path d="M12 18 L14 18 L16 18 M12 18 L12 26 Q12 28 14 28 Q16 28 16 26 L16 18" stroke="#60A5FA" stroke-width="1.5" opacity="0.15" fill="none"/>
+                </svg>
+            </div>
+            <div class="floating-icon" style="left: 90%; top: 18%; animation-delay: 0.5s; animation-duration: 3.1s;">
+                <svg viewBox="0 0 64 64" fill="none"><!-- 빵 -->
+                    <ellipse cx="32" cy="36" rx="16" ry="10" fill="#3B82F6" opacity="0.18"/>
+                    <path d="M18 36 Q18 24 32 22 Q46 24 46 36" fill="#60A5FA" opacity="0.12"/>
+                    <line x1="26" y1="28" x2="26" y2="36" stroke="#2563EB" stroke-width="1" opacity="0.12"/>
+                    <line x1="32" y1="26" x2="32" y2="36" stroke="#2563EB" stroke-width="1" opacity="0.12"/>
+                    <line x1="38" y1="28" x2="38" y2="36" stroke="#2563EB" stroke-width="1" opacity="0.12"/>
+                </svg>
+            </div>
+
+            <!-- Row 2: 아이스크림, 샌드위치, 컵케이크, 와인잔, 숟가락, 쿠키, 주전자 -->
+            <div class="floating-icon" style="left: 6%; top: 36%; animation-delay: 1.8s; animation-duration: 2.7s;">
+                <svg viewBox="0 0 64 64" fill="none"><!-- 아이스크림 -->
+                    <path d="M26 32 L32 50 L38 32" fill="#60A5FA" opacity="0.18"/>
+                    <circle cx="32" cy="26" r="10" fill="#3B82F6" opacity="0.18"/>
+                    <circle cx="28" cy="22" r="4" fill="#2563EB" opacity="0.12"/>
+                </svg>
+            </div>
+            <div class="floating-icon" style="left: 20%; top: 44%; animation-delay: 0.6s; animation-duration: 3.3s;">
+                <svg viewBox="0 0 64 64" fill="none"><!-- 샌드위치 -->
+                    <path d="M16 30 L32 20 L48 30Z" fill="#3B82F6" opacity="0.18"/>
+                    <rect x="16" y="30" width="32" height="5" rx="1" fill="#60A5FA" opacity="0.15"/>
+                    <rect x="16" y="35" width="32" height="4" rx="1" fill="#2563EB" opacity="0.12"/>
+                    <rect x="16" y="39" width="32" height="5" rx="1" fill="#3B82F6" opacity="0.15"/>
+                </svg>
+            </div>
+            <div class="floating-icon" style="left: 36%; top: 38%; animation-delay: 2.3s; animation-duration: 2.4s;">
+                <svg viewBox="0 0 64 64" fill="none"><!-- 컵케이크 -->
+                    <path d="M22 34 L26 48 L38 48 L42 34Z" fill="#3B82F6" opacity="0.18"/>
+                    <circle cx="32" cy="28" r="10" fill="#60A5FA" opacity="0.18"/>
+                    <circle cx="32" cy="22" r="3" fill="#2563EB" opacity="0.15"/>
+                </svg>
+            </div>
+            <div class="floating-icon" style="left: 52%; top: 46%; animation-delay: 1s; animation-duration: 3.4s;">
+                <svg viewBox="0 0 64 64" fill="none"><!-- 와인잔 -->
+                    <ellipse cx="32" cy="24" rx="10" ry="12" fill="#3B82F6" opacity="0.18"/>
+                    <rect x="30" y="36" width="4" height="12" fill="#60A5FA" opacity="0.15"/>
+                    <rect x="24" y="48" width="16" height="3" rx="1.5" fill="#2563EB" opacity="0.15"/>
+                </svg>
+            </div>
+            <div class="floating-icon" style="left: 68%; top: 40%; animation-delay: 0.2s; animation-duration: 2.5s;">
+                <svg viewBox="0 0 64 64" fill="none"><!-- 숟가락 -->
+                    <ellipse cx="32" cy="20" rx="8" ry="10" fill="#3B82F6" opacity="0.18"/>
+                    <rect x="30" y="28" width="4" height="22" rx="2" fill="#60A5FA" opacity="0.15"/>
+                </svg>
+            </div>
+            <div class="floating-icon" style="left: 84%; top: 48%; animation-delay: 1.7s; animation-duration: 2.8s;">
+                <svg viewBox="0 0 64 64" fill="none"><!-- 쿠키 -->
+                    <circle cx="32" cy="32" r="14" fill="#3B82F6" opacity="0.18"/>
+                    <circle cx="28" cy="28" r="2.5" fill="#2563EB" opacity="0.15"/>
+                    <circle cx="36" cy="30" r="2" fill="#60A5FA" opacity="0.18"/>
+                    <circle cx="30" cy="36" r="2.5" fill="#2563EB" opacity="0.12"/>
+                    <circle cx="38" cy="36" r="2" fill="#60A5FA" opacity="0.15"/>
+                </svg>
+            </div>
+
+            <!-- Row 3: 주전자, 파이, 베이글, 음료컵, 마카롱, 스푼포크, 라떼 -->
+            <div class="floating-icon" style="left: 4%; top: 68%; animation-delay: 2.5s; animation-duration: 3s;">
+                <svg viewBox="0 0 64 64" fill="none"><!-- 주전자 -->
+                    <circle cx="30" cy="34" r="14" fill="#3B82F6" opacity="0.18"/>
+                    <path d="M44 30 Q52 30 50 38" stroke="#60A5FA" stroke-width="2.5" opacity="0.18" fill="none"/>
+                    <rect x="26" y="18" width="8" height="4" rx="2" fill="#2563EB" opacity="0.15"/>
+                </svg>
+            </div>
+            <div class="floating-icon" style="left: 18%; top: 76%; animation-delay: 0.9s; animation-duration: 2.6s;">
+                <svg viewBox="0 0 64 64" fill="none"><!-- 파이 -->
+                    <ellipse cx="32" cy="36" rx="18" ry="10" fill="#3B82F6" opacity="0.18"/>
+                    <path d="M14 36 L32 22 L50 36" fill="#60A5FA" opacity="0.12"/>
+                    <line x1="32" y1="22" x2="32" y2="36" stroke="#2563EB" stroke-width="1.5" opacity="0.12"/>
+                    <line x1="32" y1="22" x2="44" y2="34" stroke="#2563EB" stroke-width="1.5" opacity="0.12"/>
+                </svg>
+            </div>
+            <div class="floating-icon" style="left: 34%; top: 70%; animation-delay: 1.4s; animation-duration: 3.2s;">
+                <svg viewBox="0 0 64 64" fill="none"><!-- 베이글 -->
+                    <ellipse cx="32" cy="32" rx="16" ry="12" fill="#3B82F6" opacity="0.18"/>
+                    <ellipse cx="32" cy="32" rx="7" ry="5" fill="#ffffff" opacity="0.2"/>
+                </svg>
+            </div>
+            <div class="floating-icon" style="left: 50%; top: 78%; animation-delay: 0.4s; animation-duration: 2.7s;">
+                <svg viewBox="0 0 64 64" fill="none"><!-- 테이크아웃 컵 -->
+                    <path d="M22 20 L20 48 L44 48 L42 20Z" fill="#3B82F6" opacity="0.18"/>
+                    <rect x="20" y="16" width="24" height="6" rx="1" fill="#60A5FA" opacity="0.15"/>
+                    <rect x="24" y="28" width="16" height="8" rx="1" fill="#2563EB" opacity="0.1"/>
+                </svg>
+            </div>
+            <div class="floating-icon" style="left: 64%; top: 72%; animation-delay: 2.1s; animation-duration: 2.9s;">
+                <svg viewBox="0 0 64 64" fill="none"><!-- 마카롱 -->
+                    <ellipse cx="32" cy="26" rx="12" ry="8" fill="#60A5FA" opacity="0.18"/>
+                    <rect x="20" y="30" width="24" height="4" rx="2" fill="#3B82F6" opacity="0.15"/>
+                    <ellipse cx="32" cy="38" rx="12" ry="8" fill="#2563EB" opacity="0.15"/>
+                </svg>
+            </div>
+            <div class="floating-icon" style="left: 80%; top: 76%; animation-delay: 1.6s; animation-duration: 3.1s;">
+                <svg viewBox="0 0 64 64" fill="none"><!-- 라떼아트 컵 -->
+                    <rect x="18" y="24" width="28" height="22" rx="4" fill="#3B82F6" opacity="0.18"/>
+                    <ellipse cx="32" cy="32" rx="8" ry="6" fill="#ffffff" opacity="0.15"/>
+                    <path d="M32 28 Q28 32 32 36 Q36 32 32 28Z" fill="#60A5FA" opacity="0.15"/>
+                    <rect x="16" y="46" width="32" height="3" rx="1.5" fill="#2563EB" opacity="0.12"/>
+                </svg>
+            </div>
+            <div class="floating-icon" style="left: 92%; top: 84%; animation-delay: 0.7s; animation-duration: 2.5s;">
+                <svg viewBox="0 0 64 64" fill="none"><!-- 머핀 -->
+                    <path d="M22 34 L24 48 L40 48 L42 34Z" fill="#3B82F6" opacity="0.18"/>
+                    <path d="M20 34 Q20 22 32 20 Q44 22 44 34Z" fill="#60A5FA" opacity="0.15"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="onboarding-content">
+            <h1 class="onboarding-title">Shoppie</h1>
+            <p class="onboarding-subtitle">내 가게를 빛내는 AI 마케팅 파트너</p>
+
+            <!-- 주요 기능 소개 -->
+            <div class="onboarding-features">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                        </svg>
+                    </div>
+                    <div class="feature-text">광고 문구 생성</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                            <polyline points="21 15 16 10 5 21"></polyline>
+                        </svg>
+                    </div>
+                    <div class="feature-text">이미지 보정</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                    </div>
+                    <div class="feature-text">맞춤 상담</div>
+                </div>
+            </div>
+
+            <div class="onboarding-choices">
+                <button class="onboarding-btn" onclick="onboardingSelectMember()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="onboarding-btn-icon">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <span class="onboarding-btn-text">회원가입 / 로그인</span>
+                    <span class="onboarding-btn-desc">업종·지역 기반 맞춤 상담</span>
+                </button>
+                <button class="onboarding-btn" onclick="onboardingSelectGuest()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="onboarding-btn-icon">
+                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                    </svg>
+                    <span class="onboarding-btn-text">빠른 시작</span>
+                    <span class="onboarding-btn-desc">간편하게 바로 체험하기</span>
+                </button>
+            </div>
+
+            <!-- 신뢰도 배지 -->
+            <div class="onboarding-badges">
+                <div class="badge-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="badge-check">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <span>무료 체험 가능</span>
+                </div>
+                <div class="badge-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="badge-check">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <span>로그인 없이 시작</span>
+                </div>
+                <div class="badge-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="badge-check">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <span>업종별 맞춤 지원</span>
+                </div>
+            </div>
+
+            <div id="guest-nudge" class="guest-nudge hidden">
+                <p>회원으로 서비스를 이용하시면 대화 내용이 저장되고,<br>업종과 지역에 맞춘 맞춤형 마케팅 상담을 받으실 수 있습니다.</p>
+                <button class="guest-continue-btn" onclick="onboardingContinueGuest()">비회원으로 계속</button>
+            </div>
+        </div>
+    </div>
+
+    <header id="main-header" class="hidden">
+        <div class="header-inner">
+            <button class="logo logo-button" type="button" onclick="goToHome()">Shoppie</button>
+            <div class="auth-buttons">
+                <span id="userInfo" class="user-info hidden"></span>
+                <button id="loginTabBtn" class="btn-secondary hidden" onclick="openModal()">로그인</button>
+                <button id="myPageBtn" class="btn-secondary hidden" onclick="openMyPageModal()" aria-label="마이페이지">
+                    <span class="btn-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </span>
+                    <span class="btn-text">마이페이지</span>
+                </button>
+                <button id="profileEditBtn" class="btn-secondary hidden" onclick="openProfileEditModal()"
+                    aria-label="회원정보 수정">
+                    <span class="btn-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 20h9"></path>
+                            <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+                        </svg>
+                    </span>
+                    <span class="btn-text">회원정보 수정</span>
+                </button>
+                <button id="logoutBtn" class="btn-secondary hidden" onclick="handleLogout()" aria-label="로그아웃">
+                    <span class="btn-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                            <polyline points="16 17 21 12 16 7"></polyline>
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg>
+                    </span>
+                    <span class="btn-text">로그아웃</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div id="main-container" class="main-container hidden">
+        <!-- 사이드바 오버레이 (모바일) -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- 사이드바 -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-profile-card">
+                <div class="sidebar-profile-name" id="sidebarUserName">사용자</div>
+                <div class="sidebar-profile-grid">
+                    <div class="sidebar-profile-item">
+                        <span class="sidebar-profile-label">지역</span>
+                        <span class="sidebar-profile-value" id="sidebarRegion">-</span>
+                    </div>
+                    <div class="sidebar-profile-item">
+                        <span class="sidebar-profile-label">업종</span>
+                        <span class="sidebar-profile-value" id="sidebarIndustry">-</span>
+                    </div>
+                    <div class="sidebar-profile-item sidebar-profile-item-wide">
+                        <span class="sidebar-profile-label">매장명</span>
+                        <span class="sidebar-profile-value" id="sidebarStoreName">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <button class="sidebar-new-chat-btn" onclick="startNewChat()">
+                <span class="sidebar-new-chat-icon">+</span>
+                <span>새 채팅</span>
+            </button>
+
+            <div class="sidebar-tabs">
+                <button class="sidebar-tab active" data-tab="conversations" onclick="switchSidebarTab('conversations')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    <span>대화 목록</span>
+                </button>
+                <button class="sidebar-tab" data-tab="favorites" onclick="switchSidebarTab('favorites')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+                    </svg>
+                    <span>즐겨찾기</span>
+                </button>
+                <button class="sidebar-tab" data-tab="gallery" onclick="switchSidebarTab('gallery')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    <span>생성물</span>
+                </button>
+            </div>
+
+            <div class="sidebar-search-wrap">
+                <input type="text" id="sidebarSearch" class="sidebar-search-input" placeholder="대화 검색"
+                    oninput="searchConversations(event)">
+            </div>
+
+            <!-- 대화 목록 패널 -->
+            <div class="sidebar-panel active" id="conversations-panel" data-panel="conversations">
+                <div class="sidebar-header">
+                    <button type="button" class="sidebar-header-btn" onclick="openSidebarPanelModal('conversations')">대화 목록</button>
+                </div>
+                <div class="conversation-list" id="conversationList">
+                    <div class="conversation-loading">대화 목록 불러오는 중...</div>
+                </div>
+            </div>
+
+            <div class="sidebar-panel" id="favorites-panel" data-panel="favorites">
+                <div class="sidebar-header">
+                    <button type="button" class="sidebar-header-btn" onclick="openSidebarPanelModal('favorites')">즐겨찾기</button>
+                </div>
+                <div class="conversation-list" id="favoritesList">
+                    <div class="conversation-loading">즐겨찾기 목록 불러오는 중...</div>
+                </div>
+            </div>
+
+            <div class="sidebar-panel" id="gallery-panel" data-panel="gallery">
+                <div class="sidebar-header">
+                    <button type="button" class="sidebar-header-btn" onclick="openSidebarPanelModal('gallery')">생성물</button>
+                </div>
+                <div class="gallery-filters">
+                    <button class="gallery-filter-btn active" data-filter="all" onclick="filterGallery('all')">전체</button>
+                    <button class="gallery-filter-btn" data-filter="image" onclick="filterGallery('image')">이미지</button>
+                    <button class="gallery-filter-btn" data-filter="text" onclick="filterGallery('text')">텍스트</button>
+                </div>
+                <div class="gallery-grid" id="galleryGrid">
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📦</div>
+                        <div>생성된 콘텐츠가 없습니다</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="chat-container">
+            <div id="service-mode-panel" class="service-mode-panel">
+                <div class="service-mode-panel-inner">
+                    <p class="service-mode-eyebrow">무엇을 도와드릴까요?</p>
+                    <h2 class="service-mode-title">원하는 작업 모드를 먼저 선택해주세요.</h2>
+                    <p class="service-mode-description">지금 하고 싶은 일부터 골라보세요. 모드별 대화가 따로 저장돼서 이어서 보기 편해요.</p>
+                    <div class="service-mode-actions">
+                        <button class="service-mode-card" onclick="selectServiceMode('generate')">
+                            <span class="service-mode-card-icon">✦</span>
+                            <span class="service-mode-card-title">광고 만들기</span>
+                            <span class="service-mode-card-text">문구를 쓰고 이미지를 우리 가게답게 더 돋보이게 만들어요</span>
+                        </button>
+                        <button class="service-mode-card" onclick="selectServiceMode('consult')">
+                            <span class="service-mode-card-icon">◎</span>
+                            <span class="service-mode-card-title">같이 고민하기</span>
+                            <span class="service-mode-card-text">홍보 방법부터 게시물 아이디어까지 편하게 물어보고 같이 정리해요</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="mode-context-bar" class="mode-context-bar hidden">
+                <div class="mode-context-copy">
+                    <div id="modeContextTitle" class="mode-context-title"></div>
+                    <div id="modeContextDescription" class="mode-context-description"></div>
+                </div>
+                <div class="mode-context-actions">
+                    <div id="mode-switch" class="mode-switch hidden">
+                        <button id="generateModeBtn" class="mode-switch-btn" onclick="switchServiceMode('generate')">광고 만들기</button>
+                        <button id="consultModeBtn" class="mode-switch-btn" onclick="switchServiceMode('consult')">같이 고민하기</button>
+                    </div>
+                    <button id="modeQuickActionBtn" class="mode-quick-action-btn" type="button"></button>
+                </div>
+            </div>
+
+            <!-- 채팅 박스 (같이 고민하기 모드) -->
+            <div class="chat-box" id="chatBox">
+                <div class="chat-inner" id="chatContent">
+                    <div id="chatLoading" class="chat-loading">
+                        <div class="chat-spinner"></div>
+                        <div>채팅 기록 불러오는 중...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 카드 워크플로우 (광고 만들기 모드) -->
+            <div class="card-workflow-container hidden" id="cardWorkflowContainer">
+                <div class="card-workflow-layout">
+                    <!-- 왼쪽: 입력 섹션 -->
+                    <div class="card-workflow-section card-workflow-input-section" id="cardWorkflowInputSection">
+                        <div class="card-workflow-section-header">
+                            <h3>새 광고 만들기</h3>
+                            <button type="button" class="card-workflow-minimize-btn" onclick="toggleCardWorkflowInputSection()" title="입력 패널 접기/펼치기" aria-label="입력 패널 접기/펼치기" data-tooltip="접기">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="card-workflow-section-body">
+                            <div class="card-workflow-dropzone" id="cardWorkflowDropzone">
+                                <div class="card-workflow-dropzone-content">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="card-workflow-dropzone-icon">
+                                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                        <polyline points="21 15 16 10 5 21"></polyline>
+                                    </svg>
+                                    <div class="card-workflow-dropzone-text">이미지 업로드</div>
+                                    <div class="card-workflow-dropzone-hint">드래그 또는 클릭</div>
+                                </div>
+                                <input type="file" id="cardWorkflowImageUpload" accept="image/*" hidden onchange="handleCardWorkflowImageUpload(event)">
+                            </div>
+
+                            <div class="card-workflow-image-thumbnails hidden" id="cardWorkflowImageThumbnails">
+                                <div class="card-workflow-thumbnail">
+                                    <img src="" alt="업로드된 이미지" id="cardWorkflowPreviewImg">
+                                    <button type="button" class="card-workflow-thumbnail-remove" onclick="removeCardWorkflowImage()" title="이미지 제거">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="card-workflow-text-input">
+                                <textarea id="cardWorkflowTextarea" placeholder="메뉴명, 가격, 문구를 자유롭게 입력하세요
+예: 딸기라떼 신메뉴 6500원
+예: 치즈케이크 20% 할인, 배경은 따뜻한 베이커리" rows="4" onkeydown="handleCardWorkflowKeyDown(event)"></textarea>
+                            </div>
+
+                            <!-- 작업 모드 선택 -->
+                            <div class="ad-option-section">
+                                <div class="ad-option-label">작업 모드</div>
+                                <div class="ad-option-buttons">
+                                    <label class="ad-option-btn ad-option-wide">
+                                        <input type="radio" name="workMode" value="ad" checked onchange="handleWorkModeChange()">
+                                        <span class="ad-btn-content">
+                                            <span class="ad-btn-ratio">광고 생성</span>
+                                            <span class="ad-btn-desc">제품 + 배경 + 텍스트</span>
+                                        </span>
+                                    </label>
+                                    <label class="ad-option-btn ad-option-wide">
+                                        <input type="radio" name="workMode" value="enhance" onchange="handleWorkModeChange()">
+                                        <span class="ad-btn-content">
+                                            <span class="ad-btn-ratio">이미지 보정</span>
+                                            <span class="ad-btn-desc">화질 개선, 색감 보정</span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- 이미지 크기 선택 -->
+                            <div class="ad-option-section">
+                                <div class="ad-option-label">채널 프리셋</div>
+                                <div class="ad-option-buttons">
+                                    <label class="ad-option-btn" title="인스타그램 피드">
+                                        <input type="radio" name="aspectRatio" value="1:1" checked>
+                                        <span class="ad-btn-content">
+                                            <span class="ad-btn-ratio">1:1</span>
+                                            <span class="ad-btn-desc">인스타 피드</span>
+                                        </span>
+                                    </label>
+                                    <label class="ad-option-btn" title="인스타그램 스토리">
+                                        <input type="radio" name="aspectRatio" value="9:16">
+                                        <span class="ad-btn-content">
+                                            <span class="ad-btn-ratio">9:16</span>
+                                            <span class="ad-btn-desc">인스타 스토리</span>
+                                        </span>
+                                    </label>
+                                    <label class="ad-option-btn" title="배달의민족">
+                                        <input type="radio" name="aspectRatio" value="3:4">
+                                        <span class="ad-btn-content">
+                                            <span class="ad-btn-ratio">3:4</span>
+                                            <span class="ad-btn-desc">배민</span>
+                                        </span>
+                                    </label>
+                                    <label class="ad-option-btn" title="네이버 블로그">
+                                        <input type="radio" name="aspectRatio" value="4:3">
+                                        <span class="ad-btn-content">
+                                            <span class="ad-btn-ratio">4:3</span>
+                                            <span class="ad-btn-desc">블로그</span>
+                                        </span>
+                                    </label>
+                                    <label class="ad-option-btn" title="유튜브 썸네일">
+                                        <input type="radio" name="aspectRatio" value="16:9">
+                                        <span class="ad-btn-content">
+                                            <span class="ad-btn-ratio">16:9</span>
+                                            <span class="ad-btn-desc">유튜브</span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- 배경/텍스트 옵션은 자동 감지 -->
+
+                            <div class="card-workflow-actions">
+                                <button type="button" class="btn-secondary card-workflow-btn" onclick="clearCardWorkflowInput()">초기화</button>
+                                <button type="button" class="btn-primary card-workflow-btn" id="cardWorkflowGenerateBtn" onclick="generateFromCardWorkflow()" disabled>생성하기</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 중간: 화살표 -->
+                    <div class="card-workflow-arrow">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </div>
+
+                    <!-- 오른쪽: 결과 섹션 -->
+                    <div class="card-workflow-section card-workflow-result-section">
+                        <div class="card-workflow-result-display" id="cardWorkflowResultDisplay">
+                            <!-- 로딩 애니메이션 오버레이 -->
+                            <div class="generation-loading-overlay hidden" id="generationLoadingOverlay">
+                                <div class="loading-animation">
+                                    <div class="loading-spinner"></div>
+                                    <div class="loading-text">
+                                        <div class="loading-title">이미지를 생성하고 있어요</div>
+                                        <div class="loading-subtitle" id="loadingSubtitle">조금만 기다려주세요...</div>
+                                    </div>
+                                    <div class="loading-progress-bar">
+                                        <div class="loading-progress-fill" id="loadingProgressFill"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card-workflow-empty">
+                                <div class="card-workflow-empty-icon">
+                                    <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:48px;height:48px;color:#c7d2fe;">
+                                        <rect x="8" y="8" width="48" height="48" rx="8"/>
+                                        <circle cx="22" cy="22" r="5"/>
+                                        <path d="M56 40 L42 26 L20 56"/>
+                                        <path d="M8 48 L24 34 L34 44"/>
+                                    </svg>
+                                </div>
+                                <div class="card-workflow-empty-title">생성된 광고가 여기에 표시됩니다</div>
+                                <div class="card-workflow-empty-steps">
+                                    <div class="empty-step"><span class="empty-step-num">1</span>왼쪽에서 이미지를 업로드하거나 설명을 입력하세요</div>
+                                    <div class="empty-step"><span class="empty-step-num">2</span>채널 프리셋과 작업 모드를 선택하세요</div>
+                                    <div class="empty-step"><span class="empty-step-num">3</span>생성하기 버튼을 누르면 AI가 광고를 만들어줍니다</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 맨 오른쪽: 피드백 채팅창 -->
+                    <div class="card-workflow-chat-section hidden" id="cardWorkflowChatSection">
+                        <div class="card-workflow-section-header">
+                            <h3>수정 요청</h3>
+                        </div>
+                        <div class="card-workflow-chat-messages" id="cardWorkflowChatMessages">
+                            <div class="card-workflow-chat-welcome">
+                                생성된 광고에 대해 수정하고 싶은 부분을 말씀해주세요
+                            </div>
+                        </div>
+                        <div class="card-workflow-chat-input">
+                            <textarea id="cardWorkflowFeedbackInput" placeholder="수정 요청사항을 입력하세요..." rows="2"></textarea>
+                            <button type="button" class="btn-primary" id="cardWorkflowFeedbackBtn" onclick="sendCardWorkflowFeedback()" disabled>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 최근 작업 플로팅 버튼 -->
+            <button id="recentWorkFloatingBtn" class="recent-work-floating-btn hidden" type="button"
+                onclick="toggleRecentWorkPanel()" title="최근 작업" aria-label="최근 작업 보기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span class="recent-work-floating-label">최근 작업</span>
+                <span id="recentWorkBadge" class="recent-work-badge hidden">0</span>
+            </button>
+
+            <div class="input-area" id="inputArea">
+                <div class="chat-inner input-inner-wrap">
+                    <!-- 빠른 시작 템플릿 -->
+                    <div class="quick-templates" id="quickTemplates">
+                        <div class="template-scroll">
+                            <button class="template-chip" onclick="useTemplate(this)" data-mode="generate" data-template="봄 시즌 카페 프로모션 광고 문구를 만들어줘">
+                                <span class="template-icon">☕</span>
+                                <span>봄 시즌 카페 프로모션</span>
+                            </button>
+                            <button class="template-chip" onclick="useTemplate(this)" data-mode="generate" data-template="신메뉴 출시 인스타그램 홍보 문구 만들어줘">
+                                <span class="template-icon">🍰</span>
+                                <span>신메뉴 출시 홍보</span>
+                            </button>
+                            <button class="template-chip" onclick="useTemplate(this)" data-mode="generate" data-template="주말 특별 할인 이벤트 광고 문구 작성해줘">
+                                <span class="template-icon">🎉</span>
+                                <span>주말 할인 이벤트</span>
+                            </button>
+                            <button class="template-chip" onclick="useTemplate(this)" data-mode="consult" data-template="우리 동네 비슷한 매장은 어떻게 홍보하고 있어?">
+                                <span class="template-icon">🔍</span>
+                                <span>주변 매장 사례 분석</span>
+                            </button>
+                            <button class="template-chip" onclick="useTemplate(this)" data-mode="consult" data-template="인스타그램에 어떤 게시물을 올리면 좋을까?">
+                                <span class="template-icon">📱</span>
+                                <span>SNS 게시물 전략</span>
+                            </button>
+                            <button class="template-chip" onclick="useTemplate(this)" data-mode="consult" data-template="음식 사진 촬영할 때 구도 추천해줘">
+                                <span class="template-icon">📸</span>
+                                <span>촬영 구도 추천</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="recentWorkPanel" class="workspace-panel hidden">
+                        <div class="workspace-panel-header">
+                            <h4>최근 작업</h4>
+                            <div class="workspace-panel-header-actions">
+                                <button type="button" class="workspace-panel-toggle" onclick="toggleRecentWorkPanel()">접기</button>
+                                <button type="button" class="workspace-panel-clear" onclick="clearRecentWork()">지우기</button>
+                            </div>
+                        </div>
+                        <div id="recentWorkContent" class="workspace-card-list"></div>
+                    </div>
+
+                    <!-- 미리보기 스트립 -->
+                    <div id="previewStrip" class="preview-strip hidden"></div>
+
+                    <!-- 입력/버튼 한 줄 -->
+                    <div class="input-row input-inner">
+                        <label for="imageUpload" id="imageUploadLabel" class="image-upload-btn"
+                            title="이미지 업로드" aria-label="이미지 업로드">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                                <circle cx="12" cy="13" r="4"></circle>
+                            </svg>
+                        </label>
+                        <input type="file" id="imageUpload" accept="image/*" hidden onchange="handleImageUpload(event)">
+
+                        <textarea id="userMsg" name="message" class="chat-input" autocomplete="off"
+                            placeholder="메시지를 입력하세요... (Shift+Enter 줄바꿈)" rows="1"
+                            oninput="handleInputChange(event)" onkeydown="handleInputKeyDown(event)"></textarea>
+
+                        <button id="sendBtn" class="btn-primary btn-round" style="width: 80px; padding: 14px;"
+                            onclick="sendChat()" disabled>전송</button>
+                        <button id="cancelBtn" class="btn-secondary btn-round hidden" type="button"
+                            style="width: 80px; padding: 14px;" onclick="cancelCurrentRequest()">취소</button>
+                    </div>
+                </div>
+            </div>
+            <button id="scrollToBottomBtn" class="scroll-to-bottom hidden" onclick="scrollToLatest()"
+                aria-label="최신 메시지로 이동">
+                <span class="scroll-label">최신 메시지</span>
+                <span class="scroll-arrow">↓</span>
+                <span id="scrollToBottomBadge" class="scroll-badge hidden">새 메시지 ↓</span>
+            </button>
+        </div>
+    </div>
+
+    <div id="auth-modal" class="modal-overlay hidden" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button type="button" class="close-btn back-btn" onclick="closeModal()" aria-label="온보딩으로 돌아가기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 18l-6-6 6-6"></path>
+                </svg>
+            </button>
+            <h2 id="auth-title">로그인</h2>
+            <div id="signup-fields-top" class="hidden">
+                <input type="text" id="nickname" placeholder="이름" onkeypress="if(event.keyCode==13) handleAuth()">
+            </div>
+            <input type="text" id="loginId" name="login_id" placeholder="아이디" autocomplete="username"
+                onkeypress="if(event.keyCode==13) handleAuth()">
+            <input type="password" id="password" name="login_pw" placeholder="비밀번호" autocomplete="current-password"
+                onkeypress="if(event.keyCode==13) handleAuth()">
+            <div id="signup-fields-bottom" class="hidden">
+                <input type="password" id="passwordConfirm" placeholder="비밀번호 확인" autocomplete="new-password"
+                    onkeypress="if(event.keyCode==13) handleAuth()">
+                <p class="auth-helper-text">비밀번호는 영어, 숫자를 섞어서 8자 이상 입력해주세요.</p>
+                <div class="auth-field-group">
+                    <div class="auth-field-label">업종</div>
+                    <div class="auth-radio-group">
+                        <label class="auth-radio-option">
+                            <input type="radio" name="industry" value="cafe" checked>
+                            <span>카페</span>
+                        </label>
+                        <label class="auth-radio-option">
+                            <input type="radio" name="industry" value="bakery">
+                            <span>베이커리</span>
+                        </label>
+                        <label class="auth-radio-option">
+                            <input type="radio" name="industry" value="restaurant">
+                            <span>음식점</span>
+                        </label>
+                    </div>
+                </div>
+                <input type="text" id="region" placeholder="지역" onkeypress="if(event.keyCode==13) handleAuth()">
+                <input type="text" id="storeName" placeholder="매장명 (선택)" onkeypress="if(event.keyCode==13) handleAuth()">
+                <input type="text" id="phone" placeholder="번호 (선택)" inputmode="tel" onkeypress="if(event.keyCode==13) handleAuth()">
+            </div>
+            <button id="main-btn" class="btn-primary" style="width: 100%;" onclick="handleAuth()">로그인</button>
+            <div class="auth-toggle">
+                <div class="auth-toggle-text" id="toggle-question">계정이 없으신가요?</div>
+                <a class="auth-toggle-link" id="toggle-link" onclick="toggleAuth()">회원가입하기</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="signup-success-modal" class="modal-overlay hidden">
+        <div class="modal-content success-modal-content" onclick="event.stopPropagation()">
+            <div class="success-modal-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 13l4 4L19 7"></path>
+                </svg>
+            </div>
+            <h2>회원가입이 완료되었습니다!</h2>
+            <p class="success-modal-text">이제 로그인해서 서비스를 이용해보세요.</p>
+            <button class="btn-primary" style="width: 100%;" onclick="closeSignupSuccessModal()">확인</button>
+        </div>
+    </div>
+
+    <div id="new-chat-modal" class="modal-overlay hidden">
+        <div class="modal-content success-modal-content confirm-modal-content" onclick="event.stopPropagation()">
+            <h2>새 채팅을 시작할까요?</h2>
+            <p class="success-modal-text">현재 대화는 목록에 저장되고, 새로운 대화가 시작됩니다.</p>
+            <div class="confirm-modal-actions">
+                <button class="btn-secondary" onclick="closeNewChatModal()">취소</button>
+                <button class="btn-primary" onclick="confirmStartNewChat()">새 채팅 시작</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="delete-conversation-modal" class="modal-overlay hidden">
+        <div class="modal-content success-modal-content confirm-modal-content" onclick="event.stopPropagation()">
+            <h2>이 대화를 삭제할까요?</h2>
+            <p class="success-modal-text">삭제한 대화는 목록에서 사라집니다.</p>
+            <div class="confirm-modal-actions">
+                <button class="btn-secondary" onclick="closeDeleteConversationModal()">취소</button>
+                <button class="btn-primary" onclick="confirmDeleteConversation()">삭제</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="go-home-modal" class="modal-overlay hidden">
+        <div class="modal-content success-modal-content confirm-modal-content" onclick="event.stopPropagation()">
+            <h2>홈 화면으로 이동할까요?</h2>
+            <p class="success-modal-text">현재 대화 내용은 저장되고, 온보딩 홈 화면으로 이동합니다.</p>
+            <div class="confirm-modal-actions">
+                <button class="btn-secondary" onclick="closeGoHomeModal()">취소</button>
+                <button class="btn-primary" onclick="confirmGoHome()">이동</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="rename-conversation-modal" class="modal-overlay hidden">
+        <div class="modal-content success-modal-content confirm-modal-content" onclick="event.stopPropagation()">
+            <h2>대화 제목 변경</h2>
+            <p class="success-modal-text">대화 목록에서 쉽게 찾을 수 있는 제목으로 바꿔보세요.</p>
+            <input type="text" id="renameConversationInput" maxlength="50" placeholder="새 제목을 입력해주세요.">
+            <div class="confirm-modal-actions">
+                <button class="btn-secondary" onclick="closeRenameConversationModal()">취소</button>
+                <button class="btn-primary" onclick="confirmRenameConversation()">저장</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="profile-edit-modal" class="modal-overlay hidden" onclick="closeProfileEditModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="close-btn" onclick="closeProfileEditModal()">&times;</span>
+            <h2>회원정보 수정</h2>
+
+            <!-- 기본 정보 -->
+            <div class="profile-edit-section">
+                <h3 class="section-title">기본 정보</h3>
+                <div class="profile-edit-row">
+                    <label for="editName">이름</label>
+                    <input type="text" id="editName" placeholder="이름">
+                </div>
+            </div>
+
+            <!-- 사업장 정보 (선택) -->
+            <div class="profile-edit-section">
+                <h3 class="section-title">사업장 정보 <span class="optional-text">(선택)</span></h3>
+                <div class="profile-edit-row">
+                    <label for="editIndustry">업종</label>
+                    <select id="editIndustry" class="profile-select">
+                        <option value="">선택 안 함</option>
+                        <option value="cafe">카페</option>
+                        <option value="bakery">베이커리</option>
+                        <option value="restaurant">음식점</option>
+                    </select>
+                </div>
+                <div class="profile-edit-row">
+                    <label for="editRegion">지역</label>
+                    <input type="text" id="editRegion" placeholder="예: 서울 강남">
+                </div>
+                <div class="profile-edit-row">
+                    <label for="editStoreName">매장명</label>
+                    <input type="text" id="editStoreName" placeholder="매장 이름">
+                </div>
+                <div class="profile-edit-row">
+                    <label for="editPhone">전화번호</label>
+                    <input type="tel" id="editPhone" placeholder="예: 010-1234-5678">
+                </div>
+            </div>
+
+            <!-- 비밀번호 변경 -->
+            <div class="profile-edit-section">
+                <h3 class="section-title">비밀번호</h3>
+                <div class="profile-edit-row required">
+                    <label for="editCurrentPassword">현재 비밀번호</label>
+                    <input type="password" id="editCurrentPassword" placeholder="현재 비밀번호" required>
+                </div>
+                <div class="profile-edit-row">
+                    <label for="editNewPassword">새 비밀번호</label>
+                    <input type="password" id="editNewPassword" placeholder="변경할 비밀번호 (선택사항)">
+                </div>
+            </div>
+
+            <button class="btn-primary" style="width: 100%;" onclick="handleProfileUpdate()">수정하기</button>
+        </div>
+    </div>
+
+    <div id="my-page-modal" class="modal-overlay hidden" onclick="closeMyPageModal()">
+        <div class="modal-content my-page-content" onclick="event.stopPropagation()">
+            <button type="button" class="close-btn" onclick="closeMyPageModal()" aria-label="마이페이지 닫기">&times;</button>
+            <div class="my-page-hero">
+                <div class="my-page-avatar" id="myPageAvatar">S</div>
+                <div class="my-page-copy">
+                    <h2 id="myPageName">사용자</h2>
+                    <p id="myPageStore">매장 정보를 불러오는 중입니다.</p>
+                </div>
+            </div>
+            <div class="my-page-grid">
+                <div class="my-page-info-card">
+                    <div class="my-page-section-title">기본 정보</div>
+                    <div class="my-page-info-list">
+                        <div class="my-page-info-row"><span>아이디</span><strong id="myPageLoginId">-</strong></div>
+                        <div class="my-page-info-row"><span>지역</span><strong id="myPageRegion">-</strong></div>
+                        <div class="my-page-info-row"><span>업종</span><strong id="myPageIndustry">-</strong></div>
+                        <div class="my-page-info-row"><span>연락처</span><strong id="myPagePhone">-</strong></div>
+                    </div>
+                </div>
+                <div class="my-page-stats-card">
+                    <div class="my-page-section-title">내 활동</div>
+                    <div class="my-page-stats-grid">
+                        <div class="my-page-stat-item">
+                            <span class="my-page-stat-label">대화</span>
+                            <strong id="myPageConversationCount">0</strong>
+                        </div>
+                        <div class="my-page-stat-item">
+                            <span class="my-page-stat-label">즐겨찾기</span>
+                            <strong id="myPageFavoriteCount">0</strong>
+                        </div>
+                        <div class="my-page-stat-item">
+                            <span class="my-page-stat-label">생성물</span>
+                            <strong id="myPageGalleryCount">0</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="my-page-actions">
+                <button class="btn-secondary" type="button" onclick="openProfileEditFromMyPage()">회원정보 수정</button>
+                <button class="btn-secondary" type="button" onclick="openFavoritesFromMyPage()">즐겨찾기 보기</button>
+                <button class="btn-primary" type="button" onclick="openGalleryFromMyPage()">생성물 보기</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="gallery-detail-modal" class="modal-overlay hidden" onclick="closeGalleryDetailModal()">
+        <div class="modal-content gallery-detail-content" onclick="event.stopPropagation()">
+            <button type="button" class="close-btn" onclick="closeGalleryDetailModal()" aria-label="생성물 상세 닫기">&times;</button>
+            <div id="galleryDetailMedia" class="gallery-detail-media"></div>
+            <div id="galleryDetailType" class="gallery-detail-type"></div>
+            <div id="galleryDetailText" class="gallery-detail-text"></div>
+            <div class="confirm-modal-actions gallery-detail-actions">
+                <button class="btn-secondary" type="button" onclick="downloadCurrentGalleryItem()">다운로드</button>
+                <button class="btn-primary" type="button" onclick="goToCurrentGalleryConversation()">대화로 이동</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="sidebar-panel-modal" class="modal-overlay hidden" onclick="closeSidebarPanelModal()">
+        <div class="modal-content sidebar-panel-modal-content" onclick="event.stopPropagation()">
+            <button type="button" class="close-btn" onclick="closeSidebarPanelModal()" aria-label="목록 확대 닫기">&times;</button>
+            <div class="sidebar-panel-modal-header">
+                <h2 id="sidebarPanelModalTitle">목록</h2>
+            </div>
+            <div id="sidebarPanelModalBody" class="sidebar-panel-modal-body"></div>
+        </div>
+    </div>
+
+    <!-- 다운로드 설정 모달 -->
+    <div id="download-modal" class="hidden" onclick="closeDownloadModal()">
+        <div class="modal-content download-modal-content" onclick="event.stopPropagation()">
+            <button type="button" class="close-btn" onclick="closeDownloadModal()" aria-label="다운로드 설정 닫기">&times;</button>
+            <h2>파일 저장 설정</h2>
+            <p class="download-modal-desc">저장할 파일명과 형식을 선택해주세요.</p>
+
+            <div class="download-modal-body">
+                <div class="download-field">
+                    <label for="downloadFilename">파일명</label>
+                    <input type="text" id="downloadFilename" placeholder="파일명을 입력하세요" maxlength="100">
+                </div>
+
+                <div class="download-field">
+                    <label>파일 형식</label>
+                    <div class="download-format-group" id="downloadFormatGroup">
+                        <!-- 동적으로 생성됨 -->
+                    </div>
+                </div>
+
+                <div class="download-field">
+                    <label>저장 위치</label>
+                    <div class="download-location-options">
+                        <label class="download-location-option">
+                            <input type="radio" name="downloadLocation" value="default" checked>
+                            <div class="download-location-label">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="download-location-icon">
+                                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                                </svg>
+                                <div>
+                                    <div class="download-location-name">기본 다운로드 폴더</div>
+                                    <div class="download-location-desc">브라우저 설정 폴더</div>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="download-location-option" id="downloadLocationCustomOption">
+                            <input type="radio" name="downloadLocation" value="custom">
+                            <div class="download-location-label">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="download-location-icon">
+                                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                                </svg>
+                                <div>
+                                    <div class="download-location-name">폴더 선택</div>
+                                    <div class="download-location-desc">원하는 위치 지정</div>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="download-info">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="download-info-icon">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                    <span id="downloadInfoText">파일은 브라우저 기본 다운로드 폴더에 저장됩니다.</span>
+                </div>
+            </div>
+
+            <div class="confirm-modal-actions">
+                <button class="btn-secondary" onclick="closeDownloadModal()">취소</button>
+                <button class="btn-primary" onclick="confirmDownload()">저장</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 이미지 모달 라이트박스 -->
+    <div id="image-modal" class="hidden" onclick="closeImageModal()">
+        <button type="button" class="close-modal" aria-label="이미지 닫기">&times;</button>
+        <img id="modal-image" src="" alt="Full size image" onclick="event.stopPropagation()">
+    </div>
+
+    <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.8/dist/purify.min.js"></script>
+
+    <!-- JavaScript 모듈 (ES6 모듈로 로드) -->
+    <script type="module" src="/static/js/init.js"></script>
+
+    <!-- 기존 메인 스크립트 -->
+    <script src="/static/main.js?v=20260320debug1" defer></script>
+</body>
+
+</html>

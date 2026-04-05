@@ -1,0 +1,1477 @@
+{
+  "model_name": "gpt-3.5-turbo",
+  "timestamp": "2026-03-18 23:44:14",
+  "summary": {
+    "total_cases": 26,
+    "task_accuracy": 0.8076923076923077,
+    "intent_accuracy": 0.6153846153846154,
+    "avg_keyword_coverage": 0.7788461538461539,
+    "avg_latency_ms": 9235.979116879977,
+    "total_tokens": 24361,
+    "estimated_cost_usd": 0.0354565
+  },
+  "results": [
+    {
+      "test_id": "REC-001",
+      "query": "강남에서 분위기 좋은 카페 추천해줘",
+      "predicted_task": "recommend",
+      "predicted_intent": "stats_query",
+      "expected_task": "recommend",
+      "expected_intent": "doc_rag",
+      "task_correct": true,
+      "intent_correct": false,
+      "answer": "1) 한눈에 보기: 강남에서 분위기 좋은 카페를 찾고 있다면, 포피엠커피와 카페 로얄마카롱 신사역점을 추천합니다.\n\n2) 추천 매장:\n   - 포피엠커피 - 디저트 갤러리 같은 공간에서 여유를 즐길 수 있는 매장\n   - 카페 로얄마카롱 신사역점 - 디저트와 함께 편안한 시간을 보낼 수 있는 곳\n\n3) 방문 팁:\n   - 포피엠커피: 평일 오후 시간이 비교적 한산해 여유롭게 시간을 보낼 수 있습니다.\n   - 카페 로얄마카롱 신사역점: 인기 있는 마카롱을 미리 예약하면 더 다양한 맛을 즐길 수 있습니다.",
+      "answer_length": 284,
+      "keywords_found": [
+        "강남",
+        "카페",
+        "추천"
+      ],
+      "keywords_missing": [],
+      "keyword_coverage": 1.0,
+      "latency_ms": 7632.826805114746,
+      "input_tokens": 32,
+      "output_tokens": 409,
+      "total_tokens": 441,
+      "num_docs_retrieved": 5,
+      "sources": [
+        {
+          "title": "카페포엠",
+          "location": "강남",
+          "industry": "cafe",
+          "rating": 3.5
+        },
+        {
+          "title": "포피엠커피",
+          "location": "강남",
+          "industry": "cafe",
+          "rating": 4.55
+        },
+        {
+          "title": "카페 공명 신사 가로수길점",
+          "location": "강남",
+          "industry": "cafe",
+          "rating": 3.8
+        },
+        {
+          "title": "카페 로얄마카롱 신사역점",
+          "location": "강남",
+          "industry": "cafe",
+          "rating": 4.5
+        },
+        {
+          "title": "세젤커피",
+          "location": "강남",
+          "industry": "cafe",
+          "rating": 3.5
+        }
+      ]
+    },
+    {
+      "test_id": "REC-002",
+      "query": "홍대 근처 데이트하기 좋은 맛집 알려줘",
+      "predicted_task": "general",
+      "predicted_intent": "stats_query",
+      "expected_task": "recommend",
+      "expected_intent": "doc_rag",
+      "task_correct": false,
+      "intent_correct": false,
+      "answer": "데이트하기 좋은 홍대 근처 맛집을 찾고 있다면, 특별한 분위기와 맛을 제공하는 곳을 추천합니다.\n\n1) **매장 추천**:\n   - **엘레나 브런치**: 아늑한 분위기와 다양한 브런치 메뉴로 여유로운 데이트를 즐기기 좋습니다.\n   - **메종 드 파티오**: 프랑스 가정식을 기반으로 한 메뉴와 로맨틱한 인테리어가 돋보입니다.\n   - **루프탑 바&그릴**: 홍대의 전경을 감상할 수 있는 루프탑 공간에서 특별한 시간을 보낼 수 있습니다.\n\n이 매장들은 각각 독특한 컨셉과 매력을 가지고 있어, 데이트 코스로 적합합니다.",
+      "answer_length": 294,
+      "keywords_found": [
+        "홍대",
+        "맛집",
+        "데이트"
+      ],
+      "keywords_missing": [],
+      "keyword_coverage": 1.0,
+      "latency_ms": 8224.480152130127,
+      "input_tokens": 34,
+      "output_tokens": 424,
+      "total_tokens": 458,
+      "num_docs_retrieved": 5,
+      "sources": [
+        {
+          "title": "왕소야 홍대점",
+          "location": "마포",
+          "industry": "restaurant",
+          "rating": 3.5
+        },
+        {
+          "title": "티엔미미 홍대점",
+          "location": "마포",
+          "industry": "restaurant",
+          "rating": 3.8
+        },
+        {
+          "title": "용왕포차 홍대연남점",
+          "location": "마포",
+          "industry": "restaurant",
+          "rating": 3.5
+        },
+        {
+          "title": "코코로카라",
+          "location": "연남",
+          "industry": "cafe",
+          "rating": 4.53
+        },
+        {
+          "title": "카페 공명 홍대점",
+          "location": "마포",
+          "industry": "cafe",
+          "rating": 4.3
+        }
+      ]
+    },
+    {
+      "test_id": "REC-003",
+      "query": "신사동에서 작업하기 좋은 카페 어디 있어?",
+      "predicted_task": "recommend",
+      "predicted_intent": "stats_query",
+      "expected_task": "recommend",
+      "expected_intent": "doc_rag",
+      "task_correct": true,
+      "intent_correct": false,
+      "answer": "1) 한눈에 보기: 신사동에서 작업하기 좋은 카페를 찾고 있다면, 카페 로얄마카롱 신사역점과 카페 공명 신사 가로수길점을 고려해보세요. 편안한 작업 환경과 다양한 디저트를 제공합니다.\n\n2) 추천 매장:\n   - **카페 로얄마카롱 신사역점** - 조용한 분위기와 다양한 디저트로 작업에 집중하기 좋습니다.\n   - **카페 공명 신사 가로수길점** - 넓은 좌석과 다양한 베이커리 메뉴로 긴 시간 머물기 적합합니다.\n\n3) 방문 팁:\n   - **카페 로얄마카롱 신사역점**: 오전 시간대 방문 시 더 조용하게 이용 가능합니다.\n   - **카페 공명 신사 가로수길점**: 2층과 3층의 넓은 좌석을 활용해보세요.\n   - **카페 공명 신사 가로수길점**: 크리스마스 감성의 베이커리를 시도해보세요.",
+      "answer_length": 393,
+      "keywords_found": [
+        "신사동",
+        "카페",
+        "작업"
+      ],
+      "keywords_missing": [],
+      "keyword_coverage": 1.0,
+      "latency_ms": 8155.486106872559,
+      "input_tokens": 37,
+      "output_tokens": 558,
+      "total_tokens": 595,
+      "num_docs_retrieved": 5,
+      "sources": [
+        {
+          "title": "카페 로얄마카롱 신사역점",
+          "location": "강남",
+          "industry": "cafe",
+          "rating": 4.5
+        },
+        {
+          "title": "달콤한율작업실",
+          "location": "인천",
+          "industry": "cafe",
+          "rating": 4.97
+        },
+        {
+          "title": "카페 공명 신사 가로수길점",
+          "location": "강남",
+          "industry": "cafe",
+          "rating": 3.8
+        },
+        {
+          "title": "워크룸커피",
+          "location": "대전",
+          "industry": "cafe",
+          "rating": 4.0
+        },
+        {
+          "title": "낫배드커피 한남",
+          "location": "이태원",
+          "industry": "cafe",
+          "rating": 3.5
+        }
+      ]
+    },
+    {
+      "test_id": "STR-001",
+      "query": "신메뉴 출시했는데 예산 30만 원으로 인스타그램/네이버 어디에 얼마씩 집행하면 좋을까?",
+      "predicted_task": "strategy",
+      "predicted_intent": "trend_web",
+      "expected_task": "strategy",
+      "expected_intent": "marketing_counsel",
+      "task_correct": true,
+      "intent_correct": false,
+      "answer": "## 현재 상황\n강남에 위치한 카페로, 신메뉴를 출시했습니다. 30만 원의 예산으로 인스타그램과 네이버 채널을 활용해 신메뉴를 홍보하려고 합니다.\n\n## 실행\n1) **인스타그램 광고**:  \n   - **예산**: 20만 원  \n   - **전략**: 신메뉴 사진과 짧은 동영상을 활용한 스토리 광고를 제작합니다. 강남 지역을 타겟으로 하여, 20대 중반부터 30대 후반의 소비자에게 노출합니다.  \n   - **근거**: 인스타그램은 비주얼 중심의 플랫폼으로, 신메뉴의 매력을 시각적으로 잘 전달할 수 있습니다.\n\n2) **네이버 블로그 체험단**:  \n   - **예산**: 10만 원  \n   - **전략**: 로컬 블로거를 통해 신메뉴 체험 후기를 올리도록 지원합니다. 체험단 모집 시, 방문 리뷰와 사진을 포함시키도록 요청합니다.  \n   - **근거**: 네이버는 여전히 검색과 리뷰에 강점을 가지고 있어, 블로그 포스팅이 검색 노출에 도움이 됩니다.\n\n3) **인스타그램 릴스 활용**:  \n   - **추가 활동**: 인스타그램 릴스를 통해 짧은 영상 콘텐츠를 제작합니다. 신메뉴의 제작 과정이나 고객 반응을 담아 팔로워와 소통합니다.  \n   - **근거**: 릴스는 짧은 동영상 콘텐츠로, 빠르게 주목받을 수 있는 장점이 있습니다.\n\n## 주의사항\n1) **콘텐츠 품질 유지**: 사진과 영상의 품질을 높이기 위해 전문가의 도움을 받거나, 충분히 연습한 후 제작해야 합니다.\n2) **광고 일정 관리**: 광고와 체험단 후기가 동시에 올라가지 않도록 일정 조율이 필요합니다.\n\n## 다음 단계\n1) **인스타그램 콘텐츠 제작**: 스토리와 릴스에 사용할 사진과 동영상을 준비합니다.\n2) **블로그 체험단 모집**: 로컬 블로거와 협력해 체험단을 모집하고, 리뷰 가이드라인을 제공합니다.\n3) **성과 모니터링**: 광고 및 체험단 결과를 정기적으로 점검하여, 필요시 전략을 조정합니다.",
+      "answer_length": 955,
+      "keywords_found": [
+        "예산",
+        "인스타그램",
+        "네이버"
+      ],
+      "keywords_missing": [
+        "배분"
+      ],
+      "keyword_coverage": 0.75,
+      "latency_ms": 10748.517990112305,
+      "input_tokens": 76,
+      "output_tokens": 1317,
+      "total_tokens": 1393,
+      "num_docs_retrieved": 5,
+      "sources": [
+        {
+          "title": "이너프레임 신정호수점",
+          "location": "아산",
+          "industry": "cafe",
+          "rating": 4.0
+        },
+        {
+          "title": "차이니즈퀴진유 용인본점",
+          "location": "용인",
+          "industry": "restaurant",
+          "rating": 3.8
+        },
+        {
+          "title": "쉐프가수최영현의취팔러마",
+          "location": "용인",
+          "industry": "restaurant",
+          "rating": 3.8
+        },
+        {
+          "title": "화고 흑돼지 신시가지점",
+          "location": "서귀포",
+          "industry": "restaurant",
+          "rating": 4.76
+        },
+        {
+          "title": "이가네흑돼지",
+          "location": "용인",
+          "industry": "restaurant",
+          "rating": 3.8
+        }
+      ]
+    },
+    {
+      "test_id": "STR-002",
+      "query": "쿠폰 없이도 재방문 늘릴 만한 리텐션 캠페인 아이디어 알려줘",
+      "predicted_task": "strategy",
+      "predicted_intent": "marketing_counsel",
+      "expected_task": "strategy",
+      "expected_intent": "marketing_counsel",
+      "task_correct": true,
+      "intent_correct": true,
+      "answer": "## 현재 상황\n강남에 위치한 카페로, 쿠폰 없이도 재방문을 늘릴 수 있는 리텐션 캠페인을 계획 중입니다. 인스타그램과 네이버를 주요 채널로 활용할 예정입니다.\n\n## 실행\n1) **인스타그램 스토리 활용**  \n   - 고객이 매장 방문 후 스토리에 사진을 올리면 매장에서 특별한 음료나 디저트를 제공하는 이벤트를 진행합니다. 이는 고객의 참여를 유도하고 자연스럽게 매장을 홍보할 수 있습니다.\n   \n2) **네이버 스마트플레이스 리뷰 이벤트**  \n   - 네이버 스마트플레이스에 리뷰를 남기는 고객에게 다음 방문 시 사은품을 제공하는 이벤트를 엽니다. 고객의 리뷰 참여를 늘리고, 이를 통해 매장에 대한 긍정적인 인식을 확산시킬 수 있습니다.\n\n3) **틱톡 챌린지**  \n   - 특정 음료나 디저트를 주제로 한 틱톡 챌린지를 개설하여 고객이 참여할 수 있도록 유도합니다. 이는 젊은 층의 참여를 끌어내고, 브랜드 인지도를 높이는 데 효과적입니다.\n\n## 주의사항\n1) **캠페인 관리**  \n   - 인스타그램과 네이버의 이벤트 관리가 잘 이루어지도록 모니터링 시스템을 구축해야 합니다. 고객의 참여도를 지속적으로 확인하고 피드백을 반영해 개선합니다.\n\n2) **고객 개인정보 보호**  \n   - 이벤트 참여시 고객의 개인정보가 노출되지 않도록 주의하고, 개인정보 보호 정책을 명확히 안내합니다.\n\n## 다음 단계\n1) 이벤트에 참여한 고객의 반응과 재방문율을 분석하여 효과를 평가합니다.\n2) 각 이벤트의 참여율과 효과를 비교하여 향후 캠페인 방향을 설정합니다.\n3) 장기적인 리텐션 전략을 수립하기 위해 고객 피드백을 적극적으로 수집하고 반영합니다.",
+      "answer_length": 820,
+      "keywords_found": [
+        "재방문",
+        "리텐션",
+        "캠페인"
+      ],
+      "keywords_missing": [],
+      "keyword_coverage": 1.0,
+      "latency_ms": 10242.462396621704,
+      "input_tokens": 54,
+      "output_tokens": 1215,
+      "total_tokens": 1269,
+      "num_docs_retrieved": 5,
+      "sources": [
+        {
+          "title": "13%",
+          "location": "군산",
+          "industry": "cafe",
+          "rating": 4.0
+        },
+        {
+          "title": "오지오커피",
+          "location": "강서",
+          "industry": "cafe",
+          "rating": 4.0
+        },
+        {
+          "title": "개념포차바다다",
+          "location": "광주",
+          "industry": "restaurant",
+          "rating": 4.0
+        },
+        {
+          "title": "슬리피타운",
+          "location": "둔산",
+          "industry": "cafe",
+          "rating": 4.63
+        },
+        {
+          "title": "파티세리소신",
+          "location": "유성",
+          "industry": "cafe",
+          "rating": 4.0
+        }
+      ]
+    },
+    {
+      "test_id": "STR-003",
+      "query": "우리 카페 인스타 팔로워가 100명인데 어떻게 늘려야 해?",
+      "predicted_task": "strategy",
+      "predicted_intent": "marketing_counsel",
+      "expected_task": "strategy",
+      "expected_intent": "marketing_counsel",
+      "task_correct": true,
+      "intent_correct": true,
+      "answer": "## 현재 상황\n강남의 카페로, 현재 인스타그램 팔로워가 100명입니다. 팔로워를 늘리기 위해 인스타그램을 통한 마케팅 전략이 필요합니다.\n\n## 실행\n1) **콘텐츠 일관성 및 품질 향상**: 카페의 분위기와 신메뉴를 효과적으로 보여줄 수 있는 고품질 사진과 영상을 정기적으로 게시하세요. 매주 2~3개의 게시물을 유지하면 좋습니다. 이는 고객의 관심을 지속적으로 끌 수 있는 방법입니다.\n\n2) **유저 생성 콘텐츠(UGC) 활용**: 고객들이 카페에서 찍은 사진을 인스타그램에 공유하도록 유도하는 이벤트를 진행하세요. 예를 들어, 특정 해시태그를 사용하거나 카페를 태그한 사진을 리그램하여 소정의 혜택을 제공할 수 있습니다.\n\n3) **협업 및 콜라보레이션**: 지역 내 인플루언서나 블로거와 협업하여 카페를 소개하는 콘텐츠를 제작해주세요. 그들의 팔로워에게 자연스럽게 카페를 노출할 수 있는 기회가 됩니다.\n\n## 주의사항\n1) **과도한 광고 지양**: 팔로워를 늘리기 위해 과도한 광고를 집행하지 않도록 주의하세요. 이는 오히려 팔로워의 반감을 살 수 있습니다.\n\n2) **트렌드 고려**: 최신 트렌드와 관련 없는 콘텐츠는 배제하세요. 시간이 지나면 관심을 잃을 수 있습니다.\n\n## 다음 단계\n1) **콘텐츠 캘린더 작성**: 주간/월간 콘텐츠 게시 계획을 세우고, 일관된 주제를 유지하세요.\n\n2) **해시태그 전략 수립**: 관련성 있고 인기 있는 해시태그 리스트를 만들어 모든 게시물에 활용하세요.\n\n3) **팔로워와의 소통 강화**: 댓글과 메시지에 적극적으로 응답하여 고객과의 관계를 강화하세요. 이는 충성도를 높이는 데 도움이 됩니다.",
+      "answer_length": 817,
+      "keywords_found": [
+        "인스타",
+        "팔로워",
+        "늘리"
+      ],
+      "keywords_missing": [],
+      "keyword_coverage": 1.0,
+      "latency_ms": 13385.55908203125,
+      "input_tokens": 47,
+      "output_tokens": 1207,
+      "total_tokens": 1254,
+      "num_docs_retrieved": 5,
+      "sources": [
+        {
+          "title": "카페13피트",
+          "location": "용인",
+          "industry": "cafe",
+          "rating": 3.8
+        },
+        {
+          "title": "사루",
+          "location": "강릉",
+          "industry": "cafe",
+          "rating": 3.8
+        },
+        {
+          "title": "자투라",
+          "location": "김포",
+          "industry": "cafe",
+          "rating": 3.8
+        },
+        {
+          "title": "카페888",
+          "location": "용인",
+          "industry": "cafe",
+          "rating": 3.8
+        },
+        {
+          "title": "가혜리",
+          "location": "김포",
+          "industry": "cafe",
+          "rating": 4.5
+        }
+      ]
+    },
+    {
+      "test_id": "STR-004",
+      "query": "배달 앱 광고 집행하려는데 배민과 쿠팡이츠 중 어디가 효율적일까?",
+      "predicted_task": "recommend",
+      "predicted_intent": "marketing_counsel",
+      "expected_task": "strategy",
+      "expected_intent": "marketing_counsel",
+      "task_correct": false,
+      "intent_correct": true,
+      "answer": "## 현재 상황\n강남에 위치한 음식점으로, 배달 앱 광고를 통해 효율적으로 고객을 유치하고자 합니다. 배달의민족(배민)과 쿠팡이츠 중 어떤 플랫폼이 더 효율적인지 고민하고 계십니다.\n\n## 실행\n1) **배달의민족(배민)**:\n   - **이유**: 배달의민족은 전국적 인지도와 다양한 프로모션을 통해 많은 사용자층을 보유하고 있습니다. 강남 지역에서도 적극적인 배달 서비스를 제공하며, 업계 내에서 강력한 입지를 가지고 있습니다. 특히, 다양한 음식 카테고리와 리뷰 시스템이 잘 구축되어 있어 신뢰도를 높일 수 있습니다.\n\n2) **쿠팡이츠**:\n   - **이유**: 쿠팡이츠는 빠른 배달 서비스와 효율적인 경로 관리로 강남 지역에서 인기를 끌고 있습니다. 특히, 젊은 층과 직장인을 대상으로 한 빠른 배달 시스템이 강점입니다. 또한, 쿠팡의 자체적인 로열티 프로그램을 통해 추가적인 고객 유입 효과를 기대할 수 있습니다.\n\n## 참고 매장\n- **카페댕스(용인)**: 동물을 배려한 환경과 다양한 리뷰를 통해 지역 내에서의 인지도를 높이며 고객을 유치하고 있습니다.",
+      "answer_length": 543,
+      "keywords_found": [
+        "배달",
+        "배민",
+        "쿠팡이츠",
+        "효율"
+      ],
+      "keywords_missing": [],
+      "keyword_coverage": 1.0,
+      "latency_ms": 9636.812925338745,
+      "input_tokens": 58,
+      "output_tokens": 805,
+      "total_tokens": 863,
+      "num_docs_retrieved": 5,
+      "sources": [
+        {
+          "title": "카페댕스",
+          "location": "용인",
+          "industry": "cafe",
+          "rating": 4.55
+        },
+        {
+          "title": "쉐프가수최영현의취팔러마",
+          "location": "용인",
+          "industry": "restaurant",
+          "rating": 3.8
+        },
+        {
+          "title": "차이니즈퀴진유 용인본점",
+          "location": "용인",
+          "industry": "restaurant",
+          "rating": 3.8
+        },
+        {
+          "title": "잔잔 범계역점",
+          "location": "안양",
+          "industry": "restaurant",
+          "rating": 4.33
+        },
+        {
+          "title": "정발가옥 밤리단길본점",
+          "location": "일산",
+          "industry": "restaurant",
+          "rating": 3.8
+        }
+      ]
+    },
+    {
+      "test_id": "STR-005",
+      "query": "오픈한 지 1개월 된 카페인데 초기 마케팅 어떻게 시작해야 할까?",
+      "predicted_task": "strategy",
+      "predicted_intent": "marketing_counsel",
+      "expected_task": "strategy",
+      "expected_intent": "marketing_counsel",
+      "task_correct": true,
+      "intent_correct": true,
+      "answer": "## 현재 상황\n강남에 오픈한 지 1개월 된 카페로, 초기 마케팅 전략이 필요한 상황입니다. 인스타그램, 틱톡, 네이버 등을 주요 채널로 활용해 인지도를 높이고 신규 고객을 유치하고자 합니다.\n\n## 실행\n1) **인스타그램 콘텐츠 강화**\n   - 매일 혹은 이틀에 한 번 신메뉴, 카페 인테리어, 고객 리뷰 등을 포함한 포스팅을 통해 브랜드 이미지 구축.\n   - 사용자 생성 콘텐츠(UGC)를 유도하여 팔로워와의 소통을 강화.\n\n2) **틱톡 활용한 바이럴 마케팅**\n   - 짧은 영상 콘텐츠로 카페의 독특한 메뉴나 분위기를 재미있게 표현하여 바이럴 효과를 유도.\n   - 틱톡 챌린지나 해시태그 캠페인을 통해 자연스러운 참여를 유도.\n\n3) **네이버 블로그 및 카페 리뷰 활용**\n   - 네이버 블로그 마케팅을 통해 카페의 스토리와 메뉴를 소개.\n   - 인기 카페 리뷰어와 협업하여 리뷰 게시물 작성.\n\n## 주의사항\n1) **과도한 광고 집행 주의**: 초기에는 자연스러운 콘텐츠 중심으로 브랜드 이미지 구축을 우선해야 함.\n2) **리뷰 관리 중요성**: 부정적인 리뷰는 신속하게 대응하여 이미지 훼손 방지.\n\n## 다음 단계\n1) **팔로워 증가 목표 설정**: 인스타그램과 틱톡에서의 팔로워 증가 목표를 설정하고, 주기적으로 성과 평가.\n2) **콘텐츠 캘린더 제작**: 매달 콘텐츠 계획을 미리 세워 일관성 있는 콘텐츠 제공.\n3) **고객 피드백 수집**: 방문 고객에게 직접 피드백을 받아, 개선점을 지속적으로 반영.",
+      "answer_length": 752,
+      "keywords_found": [
+        "오픈",
+        "초기",
+        "마케팅"
+      ],
+      "keywords_missing": [
+        "시작"
+      ],
+      "keyword_coverage": 0.75,
+      "latency_ms": 11277.045965194702,
+      "input_tokens": 55,
+      "output_tokens": 1064,
+      "total_tokens": 1119,
+      "num_docs_retrieved": 5,
+      "sources": [
+        {
+          "title": "카페 툇마루",
+          "location": "강릉",
+          "industry": "cafe",
+          "rating": 4.3
+        },
+        {
+          "title": "카페 호기심",
+          "location": "마포",
+          "industry": "cafe",
+          "rating": 3.8
+        },
+        {
+          "title": "Uig",
+          "location": "망원",
+          "industry": "cafe",
+          "rating": 3.5
+        },
+        {
+          "title": "카페13피트",
+          "location": "용인",
+          "industry": "cafe",
+          "rating": 3.8
+        },
+        {
+          "title": "카페몽몽",
+          "location": "제주시",
+          "industry": "cafe",
+          "rating": 4.75
+        }
+      ]
+    },
+    {
+      "test_id": "TRD-001",
+      "query": "요즘 유행하는 카페 마케팅 트렌드가 뭐야?",
+      "predicted_task": "trend",
+      "predicted_intent": "stats_query",
+      "expected_task": "trend",
+      "expected_intent": "trend_web",
+      "task_correct": true,
+      "intent_correct": false,
+      "answer": "## 트렌드 요약\n1) **비주얼 중심의 콘텐츠**: 소비자들은 인스타그램과 틱톡에서 시각적으로 매력적인 콘텐츠를 선호합니다.\n2) **커뮤니티 기반 접근**: 지역 커뮤니티와의 협력을 통해 로컬 중심의 홍보가 강화되고 있습니다.\n3) **경험 공유 캠페인**: 고객이 자신의 경험을 공유하도록 유도하는 캠페인이 인기를 끌고 있습니다.\n\n## 업종 적용 아이디어\n1) **비주얼 콘텐츠 강화**: 카페의 인테리어와 신메뉴를 매력적으로 촬영해 인스타그램 릴스와 틱톡에 게시하세요. 해시태그를 활용해 지역 기반 소비자에게 접근합니다.\n2) **로컬 협업 이벤트**: 강남 지역의 다른 소상공인과 협업하여 공동 이벤트를 개최하세요. 예를 들면, 근처 서점과의 콜라보를 통해 커피와 책을 함께 즐길 수 있는 프로모션을 기획할 수 있습니다.\n3) **고객 경험 공유 유도**: 방문 고객이 카페에서 찍은 사진을 인스타그램에 업로드하면, 게시물 중 일부를 스토리에서 공유하는 방식으로 참여를 독려합니다.\n\n## 리스크/주의\n1) **과도한 광고 집행**: 초기 광고비용을 과도하게 지출할 경우, ROI가 낮아질 위험이 있으므로 소규모 테스트 후 확장하는 것이 좋습니다.\n2) **컨텐츠 과부하**: 너무 많은 콘텐츠를 한꺼번에 게시하면 팔로워의 피로감을 유발할 수 있으므로, 일정한 간격을 유지하세요.",
+      "answer_length": 666,
+      "keywords_found": [
+        "트렌드"
+      ],
+      "keywords_missing": [
+        "요즘",
+        "마케팅"
+      ],
+      "keyword_coverage": 0.3333333333333333,
+      "latency_ms": 9851.540088653564,
+      "input_tokens": 37,
+      "output_tokens": 989,
+      "total_tokens": 1026,
+      "num_docs_retrieved": 5,
+      "sources": [
+        {
+          "title": "네이밍카페 커피GO",
+          "location": "기타",
+          "industry": "cafe",
+          "rating": 3.5
+        },
+        {
+          "title": "카페몽몽",
+          "location": "제주시",
+          "industry": "cafe",
+          "rating": 4.75
+        },
+        {
+          "title": "AVEK CHERI 아벡쉐리",
+          "location": "이태원",
+          "industry": "cafe",
+          "rating": 3.5
+        },
+        {
+          "title": "카페 툇마루",
+          "location": "강릉",
+          "industry": "cafe",
+          "rating": 4.3
+        },
+        {
+          "title": "카페비읍미음",
+          "location": "계양",
+          "industry": "cafe",
+          "rating": 3.5
+        }
+      ]
+    },
+    {
+      "test_id": "TRD-002",
+      "query": "2026년 소상공인 마케팅 트렌드 알려줘",
+      "predicted_task": "trend",
+      "predicted_intent": "trend_web",
+      "expected_task": "trend",
+      "expected_intent": "trend_web",
+      "task_correct": true,
+      "intent_correct": true,
+      "answer": "## 트렌드 요약\n1) **AI 기반 맞춤형 마케팅**: AI를 활용해 고객 데이터를 분석, 개인화된 마케팅 메시지를 제공하는 것이 중요해지고 있습니다.\n2) **가치 소비 중시**: 소비자들이 지속 가능성과 윤리적 소비를 중요시하며, 이에 부합하는 브랜드가 주목받고 있습니다.\n3) **몰입형 경험 제공**: 증강현실(AR)과 가상현실(VR)을 활용해 고객에게 몰입형 경험을 제공하는 사례가 증가하고 있습니다.\n\n## 우리 업종 적용 아이디어\n1) **개인화된 추천 서비스 제공**: AI를 활용하여 고객의 구매 패턴을 분석하고, 맞춤형 메뉴 추천 서비스를 인스타그램 DM이나 네이버 톡톡을 통해 제공.\n2) **지속 가능한 캠페인**: 친환경 포장재 사용 및 지역 농산물 활용 메뉴를 소개하고, 이를 콘텐츠로 제작해 고객에게 가치 소비의 중요성을 전달.\n3) **AR 필터 활용 프로모션**: 인스타그램에서 AR 필터를 활용한 이벤트를 진행하여 고객이 카페의 메뉴를 가상으로 체험 가능하도록 하여 흥미를 유발.\n\n## 리스크/주의\n1) **데이터 프라이버시**: AI 기반의 맞춤형 마케팅은 개인정보 보호 문제를 야기할 수 있으므로, 개인정보 보호법을 준수하며 데이터를 활용해야 합니다.\n2) **기술 비용 부담**: AR/VR 기술 도입은 초기 비용이 높을 수 있으므로, 예산 계획을 신중하게 수립하고 단계적으로 도입하는 것이 중요합니다.",
+      "answer_length": 696,
+      "keywords_found": [
+        "트렌드",
+        "마케팅"
+      ],
+      "keywords_missing": [
+        "2026"
+      ],
+      "keyword_coverage": 0.6666666666666666,
+      "latency_ms": 11211.005926132202,
+      "input_tokens": 32,
+      "output_tokens": 1012,
+      "total_tokens": 1044,
+      "num_docs_retrieved": 5,
+      "sources": [
+        {
+          "title": "민생주",
+          "location": "부산",
+          "industry": "restaurant",
+          "rating": 4.0
+        },
+        {
+          "title": "김경오 따순기미 밤리단길 직영점",
+          "location": "일산",
+          "industry": "cafe",
+          "rating": 4.48
+        },
+        {
+          "title": "뚝방길생두루치기",
+          "location": "고양",
+          "industry": "restaurant",
+          "rating": 4.0
+        },
+        {
+          "title": "사슴",
+          "location": "포항",
+          "industry": "restaurant",
+          "rating": 3.8
+        },
+        {
+          "title": "소노캄고양 셰프스키친",
+          "location": "일산",
+          "industry": "restaurant",
+          "rating": 3.5
+        }
+      ]
+    },
+    {
+      "test_id": "TRD-003",
+      "query": "최근 핫한 SNS 마케팅 방법 뭐가 있어?",
+      "predicted_task": "trend",
+      "predicted_intent": "trend_web",
+      "expected_task": "trend",
+      "expected_intent": "trend_web",
+      "task_correct": true,
+      "intent_correct": true,
+      "answer": "## 트렌드 요약\n1) **짧은 영상 콘텐츠 인기**: 틱톡과 인스타그램 릴스에서 짧고 임팩트 있는 영상이 큰 반응을 얻고 있습니다.\n2) **실시간 소통 강화**: 라이브 방송을 통해 고객과 실시간으로 소통하는 방식이 주목받고 있습니다.\n3) **UGC(User-Generated Content) 활용**: 고객이 직접 제작한 콘텐츠를 활용해 신뢰성을 높이는 전략이 인기를 끌고 있습니다.\n\n## 우리 업종 적용 아이디어\n1) **짧은 영상 콘텐츠 제작**: 카페의 시그니처 메뉴나 음료 제조 과정을 15초 내외의 영상으로 제작해 틱톡과 인스타그램 릴스에 게시합니다.\n2) **라이브 커피 클래스**: 특정 시간에 인스타그램 라이브를 통해 커피 제조법이나 카페 투어를 진행하여 고객과 직접 소통합니다.\n3) **고객 참여 콘텐츠 이벤트**: 고객이 카페에서 찍은 사진이나 영상을 해시태그와 함께 업로드하도록 유도하고, 이를 리그램하여 홍보에 활용합니다.\n\n## 리스크/주의\n1) **콘텐츠 품질 관리**: 영상 콘텐츠의 품질이 낮으면 오히려 브랜드 이미지를 손상시킬 수 있으므로 촬영과 편집에 신경 써야 합니다.\n2) **라이브 방송 준비 부족**: 라이브 방송 시 예상치 못한 상황에 대비한 충분한 준비가 필요합니다. 기술적 문제나 질문에 대한 답변 준비가 미흡할 경우 신뢰를 잃을 수 있습니다.",
+      "answer_length": 671,
+      "keywords_found": [],
+      "keywords_missing": [
+        "최근",
+        "SNS",
+        "마케팅"
+      ],
+      "keyword_coverage": 0.0,
+      "latency_ms": 10278.162956237793,
+      "input_tokens": 32,
+      "output_tokens": 960,
+      "total_tokens": 992,
+      "num_docs_retrieved": 5,
+      "sources": [
+        {
+          "title": "Uig",
+          "location": "망원",
+          "industry": "cafe",
+          "rating": 3.5
+        },
+        {
+          "title": "파티세리소신",
+          "location": "유성",
+          "industry": "cafe",
+          "rating": 4.0
+        },
+        {
+          "title": "이런날",
+          "location": "대전",
+          "industry": "cafe",
+          "rating": 4.0
+        },
+        {
+          "title": "스마일만두",
+          "location": "충주",
+          "industry": "restaurant",
+          "rating": 3.8
+        },
+        {
+          "title": "이가네흑돼지",
+          "location": "용인",
+          "industry": "restaurant",
+          "rating": 3.8
+        }
+      ]
+    },
+    {
+      "test_id": "PHO-001",
+      "query": "네이버에 올릴 매장 사진을 어떻게 찍어야 효과적일까?",
+      "predicted_task": "photo_guide",
+      "predicted_intent": "marketing_counsel",
+      "expected_task": "photo_guide",
+      "expected_intent": "doc_rag",
+      "task_correct": true,
+      "intent_correct": false,
+      "answer": "## 핵심 요약\n네이버에 효과적인 매장 사진을 올리려면, 전략적인 촬영 세트리스트와 포맷, 연출 및 업로드 팁을 활용해 최적화된 이미지를 준비하세요.\n\n## 세부 실행\n\n1) **촬영 세트리스트 (8~12컷)**\n   - 간판/입구\n   - 베스트 좌석\n   - 인기 메뉴 접사\n   - 바/카운터\n   - 화장실·콘센트\n   - 동선/주차\n   - 전체 전경\n   - 고객 실루엣(초상권 주의)\n   - 인테리어 디테일\n\n2) **설정/포맷**\n   - 권장 비율: 네이버 대표 3:4, 메뉴 1:1\n   - 해상도: ≥2000px\n   - 수평/왜곡 방지\n   - RAW→JPEG 변환 시 품질 85~90%\n\n3) **연출 팁**\n   - 네온/간판 글자 노출\n   - 브랜드 컬러 소품 배치\n   - 반사·지저분 배경 제거 체크리스트\n   - 실루엣/손만 등장\n\n4) **업로드 팁**\n   - 파일명 규칙: 업종_지역_키워드\n   - 업로드 순서: 대표→메뉴→실내→외부\n   - 과도한 필터 금지\n   - 노출 잘 된 컷만 사용\n\n5) **네이버 플레이스 최적화**\n   - 대표사진은 정면/간판 3:4\n   - 메뉴는 1:1\n   - 업로드 시점: 점심/퇴근 전(노출량↑)\n   - 텍스트/워터마크 없는 원본 사용\n\n6) **검수 체크리스트 5개**\n   - 흐림/노이즈\n   - 색 온도\n   - 수평\n   - 개인정보 노출\n   - 저작권 문제",
+      "answer_length": 703,
+      "keywords_found": [
+        "사진",
+        "촬영",
+        "네이버",
+        "효과"
+      ],
+      "keywords_missing": [],
+      "keyword_coverage": 1.0,
+      "latency_ms": 9432.240009307861,
+      "input_tokens": 47,
+      "output_tokens": 822,
+      "total_tokens": 869,
+      "num_docs_retrieved": 5,
+      "sources": [
+        {
+          "title": "어레인지먼트",
+          "location": "포항",
+          "industry": "cafe",
+          "rating": 4.3
+        },
+        {
+          "title": "모트",
+          "location": "군산",
+          "industry": "restaurant",
+          "rating": 3.8
+        },
+        {
+          "title": "더 닐라이",
+          "location": "김포",
+          "industry": "cafe",
+          "rating": 4.0
+        },
+        {
+          "title": "너티브라운",
+          "location": "김포",
+          "industry": "cafe",
+          "rating": 4.0
+        },
+        {
+          "title": "오동도",
+          "location": "김포",
+          "industry": "restaurant",
+          "rating": 4.38
+        }
+      ]
+    },
+    {
+      "test_id": "PHO-002",
+      "query": "인스타에 올릴 음식 사진 촬영 팁 알려줘",
+      "predicted_task": "photo_guide",
+      "predicted_intent": "doc_rag",
+      "expected_task": "photo_guide",
+      "expected_intent": "doc_rag",
+      "task_correct": true,
+      "intent_correct": true,
+      "answer": "## 핵심 요약\n인스타그램에 올릴 음식 사진은 시각적 매력과 브랜드 개성을 동시에 표현할 수 있도록 촬영하고, 업로드 시 최적화된 설정을 사용하세요.\n\n## 세부 실행\n\n1) **촬영 세트리스트**:\n   - **대표 메뉴**: 다양한 각도와 조명에서 촬영\n   - **디저트/음료**: 색감과 텍스처가 돋보이도록 근접 촬영\n   - **조리 과정**: 주방에서의 활기찬 순간 포착\n   - **고객 경험**: 자연스러운 고객 상호작용 장면(초상권에 유의)\n   - **인테리어 디테일**: 브랜드 컬러와 조화를 이루는 요소들\n   - **외부 전경/간판**: 매장 위치와 특징을 보여주는 사진\n\n2) **설정/포맷**:\n   - **권장 비율**: 인스타그램 피드용 4:5, 스토리용 9:16\n   - **해상도**: 최소 1080x1350px\n   - **조명**: 자연광 활용, 그림자 최소화\n   - **색 보정**: 따뜻한 톤으로 음식의 신선함 강조\n\n3) **연출 팁**:\n   - **컬러 대조**: 테이블 세팅 시 배경과 접시의 색감을 대비시켜 음식이 돋보이게\n   - **조리 기구/소품 사용**: 브랜드와 어울리는 소품으로 스토리텔링 강화\n   - **음식의 질감 강조**: 근접 촬영으로 생생함 전달\n\n4) **업로드 팁**:\n   - **해시태그**: 관련성과 지역성을 고려해 5~10개 사용\n   - **캡션**: 메뉴의 특징과 스토리를 간결하게 소개\n   - **업로드 시간**: 점심 전후나 저녁 시간을 추천\n\n5) **검수 체크리스트**:\n   - 흐림이나 노이즈 없는지 확인\n   - 색 온도가 자연스러운지 체크\n   - 수평 감각을 유지했는지 확인\n   - 개인정보가 노출되지 않도록 주의\n   - 저작권 문제 없는지 검토\n\n## 참고 매장\n- {제목}({지역})",
+      "answer_length": 893,
+      "keywords_found": [
+        "사진",
+        "음식",
+        "인스타",
+        "촬영"
+      ],
+      "keywords_missing": [],
+      "keyword_coverage": 1.0,
+      "latency_ms": 13287.64009475708,
+      "input_tokens": 35,
+      "output_tokens": 1127,
+      "total_tokens": 1162,
+      "num_docs_retrieved": 5,
+      "sources": [
+        {
+          "title": "베이커리이와정",
+          "location": "충주",
+          "industry": "cafe",
+          "rating": 4.86
+        },
+        {
+          "title": "투떰즈업",
+          "location": "마포",
+          "industry": "cafe",
+          "rating": 3.8
+        },
+        {
+          "title": "달리당",
+          "location": "수원",
+          "industry": "cafe",
+          "rating": 4.0
+        },
+        {
+          "title": "주소",
+          "location": "군산",
+          "industry": "restaurant",
+          "rating": 3.5
+        },
+        {
+          "title": "쉐프가수최영현의취팔러마",
+          "location": "용인",
+          "industry": "restaurant",
+          "rating": 3.8
+        }
+      ]
+    },
+    {
+      "test_id": "PHO-003",
+      "query": "매장 인테리어 사진 찍을 때 주의할 점은?",
+      "predicted_task": "photo_guide",
+      "predicted_intent": "doc_rag",
+      "expected_task": "photo_guide",
+      "expected_intent": "doc_rag",
+      "task_correct": true,
+      "intent_correct": true,
+      "answer": "## 핵심 요약\n매장 인테리어 사진을 촬영할 때는 전략적인 촬영 세트리스트와 포맷, 연출 및 업로드 팁을 활용해 매장의 개성과 매력을 효과적으로 표현하세요.\n\n## 세부 실행\n\n1) **촬영 세트리스트 (8~12컷)**\n   - 간판/입구: 매장의 첫인상을 결정짓는 요소로 필수 촬영\n   - 베스트 좌석: 고객이 선호하는 자리의 매력을 강조\n   - 인기 메뉴 접사: 메뉴와 인테리어가 조화롭게 보이도록\n   - 바/카운터: 매장의 중심으로 고객의 시선을 끌 수 있는 곳\n   - 화장실·콘센트: 고객 편의성을 보여주는 요소\n   - 동선/주차: 접근성을 강조\n   - 전체 전경: 매장의 전체적인 분위기 전달\n   - 고객 실루엣(초상권 주의): 활기찬 분위기 연출\n   - 인테리어 디테일: 독특한 장식이나 소품 포인트\n\n2) **설정/포맷**\n   - 권장 비율: 네이버 대표 3:4, 메뉴 1:1\n   - 해상도: 2000px 이상\n   - 왜곡 방지: 수평 맞추기\n   - 포맷: RAW 촬영 후 JPEG 변환 시 품질 85~90% 유지\n\n3) **연출 팁**\n   - 네온/간판 글자 잘 보이도록\n   - 브랜드 컬러 소품 활용\n   - 반사·지저분한 배경 제거\n   - 실루엣/손만 등장해 생동감 부여\n\n4) **업로드 팁**\n   - 파일명 규칙: 업종_지역_키워드\n   - 업로드 순서: 대표 → 메뉴 → 실내 → 외부\n   - 과도한 필터 사용 금지\n   - 노출 잘 된 컷만 사용\n\n5) **네이버 플레이스 최적화**\n   - 대표사진: 정면/간판 3:4\n   - 메뉴 사진: 1:1\n   - 업로드 시점: 점심/퇴근 전 (노출량 증가)\n   - 텍스트/워터마크 없는 원본 사용\n\n6) **검수 체크리스트**\n   - 흐림/노이즈 여부\n   - 색 온도 조정\n   - 수평 맞춤\n   - 개인정보 노출 방지\n   - 저작권 문제 확인\n\n이러한 촬영과 업로드 팁을 통해 매장의 장점을 잘 표현하는 이미지를 제작할 수 있습니다.",
+      "answer_length": 977,
+      "keywords_found": [
+        "사진",
+        "인테리어",
+        "주의"
+      ],
+      "keywords_missing": [],
+      "keyword_coverage": 1.0,
+      "latency_ms": 12796.118021011353,
+      "input_tokens": 35,
+      "output_tokens": 1239,
+      "total_tokens": 1274,
+      "num_docs_retrieved": 5,
+      "sources": [
+        {
+          "title": "VGG",
+          "location": "기타",
+          "industry": "cafe",
+          "rating": 3.5
+        },
+        {
+          "title": "사진정원",
+          "location": "원주",
+          "industry": "cafe",
+          "rating": 4.52
+        },
+        {
+          "title": "오동도",
+          "location": "김포",
+          "industry": "restaurant",
+          "rating": 4.38
+        },
+        {
+          "title": "향미각",
+          "location": "청주",
+          "industry": "restaurant",
+          "rating": 4.0
+        },
+        {
+          "title": "케이크샵",
+          "location": "인천",
+          "industry": "cafe",
+          "rating": 4.4
+        }
+      ]
+    },
+    {
+      "test_id": "INF-001",
+      "query": "인스타그램 광고와 네이버 광고의 차이가 뭐야?",
+      "predicted_task": "info_query",
+      "predicted_intent": "stats_query",
+      "expected_task": "info_query",
+      "expected_intent": "stats_query",
+      "task_correct": true,
+      "intent_correct": true,
+      "answer": "## 핵심 답변\n인스타그램 광고는 주로 이미지와 영상 콘텐츠를 활용해 시각적으로 매력적인 방식으로 제품이나 서비스를 홍보하며, 네이버 광고는 검색 결과와 연계된 키워드 광고를 통해 사용자가 특정 정보를 찾을 때 노출됩니다.\n\n## 상세 설명\n- **인스타그램 광고**: 사진 및 영상 기반으로, 사용자의 관심사와 활동을 바탕으로 맞춤형 광고를 제공합니다. 피드, 스토리, 릴스 등 다양한 위치에 광고를 배치할 수 있습니다.\n- **네이버 광고**: 검색 키워드를 기반으로 광고가 노출되며, 사용자가 특정한 정보를 찾을 때 관련 광고가 함께 표시됩니다. 블로그, 카페 등 다양한 네이버 플랫폼을 통해 광고할 수 있습니다.",
+      "answer_length": 346,
+      "keywords_found": [
+        "인스타그램",
+        "네이버"
+      ],
+      "keywords_missing": [
+        "차이"
+      ],
+      "keyword_coverage": 0.6666666666666666,
+      "latency_ms": 13246.173858642578,
+      "input_tokens": 41,
+      "output_tokens": 525,
+      "total_tokens": 566,
+      "num_docs_retrieved": 5,
+      "sources": [
+        {
+          "title": "너티브라운",
+          "location": "김포",
+          "industry": "cafe",
+          "rating": 4.0
+        },
+        {
+          "title": "이내",
+          "location": "아산",
+          "industry": "cafe",
+          "rating": 4.3
+        },
+        {
+          "title": "인디안커리",
+          "location": "분당",
+          "industry": "restaurant",
+          "rating": 3.5
+        },
+        {
+          "title": "Uig",
+          "location": "망원",
+          "industry": "cafe",
+          "rating": 3.5
+        },
+        {
+          "title": "이런날",
+          "location": "대전",
+          "industry": "cafe",
+          "rating": 4.0
+        }
+      ]
+    },
+    {
+      "test_id": "INF-002",
+      "query": "CPM과 CPC 차이 설명해줘",
+      "predicted_task": "info_query",
+      "predicted_intent": "stats_query",
+      "expected_task": "info_query",
+      "expected_intent": "stats_query",
+      "task_correct": true,
+      "intent_correct": true,
+      "answer": "## 핵심 답변\nCPM은 광고가 1,000회 노출될 때의 비용을 의미하고, CPC는 클릭당 비용을 의미합니다.\n\n## 상세 설명\n- **CPM(Cost Per Mille)**: 광고가 1,000회 노출될 때마다 부과되는 비용. 브랜드 인지도를 높이고 싶은 경우에 적합합니다.\n- **CPC(Cost Per Click)**: 광고가 클릭될 때마다 부과되는 비용. 클릭을 통해 직접적인 웹사이트 방문이나 구매 전환을 유도할 때 사용됩니다.",
+      "answer_length": 243,
+      "keywords_found": [
+        "CPM",
+        "CPC"
+      ],
+      "keywords_missing": [
+        "차이"
+      ],
+      "keyword_coverage": 0.6666666666666666,
+      "latency_ms": 10069.05198097229,
+      "input_tokens": 21,
+      "output_tokens": 310,
+      "total_tokens": 331,
+      "num_docs_retrieved": 5,
+      "sources": [
+        {
+          "title": "주소",
+          "location": "군산",
+          "industry": "restaurant",
+          "rating": 3.5
+        },
+        {
+          "title": "포피엠커피",
+          "location": "강남",
+          "industry": "cafe",
+          "rating": 4.55
+        },
+        {
+          "title": "1984술마시는작업실 봉명점",
+          "location": "유성",
+          "industry": "restaurant",
+          "rating": 3.8
+        },
+        {
+          "title": "겸하당",
+          "location": "청주",
+          "industry": "cafe",
+          "rating": 4.0
+        },
+        {
+          "title": "쉐프가수최영현의취팔러마",
+          "location": "용인",
+          "industry": "restaurant",
+          "rating": 3.8
+        }
+      ]
+    },
+    {
+      "test_id": "INF-003",
+      "query": "소상공인 마케팅 지원 사업이 뭐가 있어?",
+      "predicted_task": "strategy",
+      "predicted_intent": "marketing_counsel",
+      "expected_task": "info_query",
+      "expected_intent": "stats_query",
+      "task_correct": false,
+      "intent_correct": false,
+      "answer": "## 현재 상황\n소상공인들은 다양한 마케팅 지원 사업을 통해 온라인 및 오프라인 홍보를 강화할 수 있습니다. 구체적인 프로그램은 지역별로 다를 수 있으며, 주로 정부나 기관에서 제공됩니다.\n\n## 실행\n1) **정부 지원 프로그램 탐색**: 중소벤처기업부나 지역 중소기업청에서 제공하는 소상공인 마케팅 지원 사업을 조사하여 참여합니다. 예를 들어, 온라인 광고 지원이나 컨설팅 서비스 등이 포함될 수 있습니다.\n\n2) **온라인 플랫폼 교육**: 네이버나 인스타그램과 같은 주요 온라인 플랫폼의 교육 프로그램에 참여하여 최신 마케팅 기법을 배우고 적용합니다. 이는 보통 무료 또는 저렴한 비용으로 제공됩니다.\n\n3) **지역 커뮤니티 활용**: 지역 상공회의소나 소상공인 협회에서 제공하는 네트워킹 기회를 활용하여 마케팅 노하우를 공유하고 협업할 수 있습니다.\n\n## 주의사항\n1) **지원 사업의 조건 확인**: 각 지원 사업마다 신청 조건과 절차가 다르므로, 세부 사항을 꼼꼼히 확인해야 합니다.\n\n2) **지나친 의존 금지**: 지원 사업에 너무 의존하기보다는 자체적인 마케팅 역량을 강화하는 것을 병행해야 장기적으로 효과적입니다.\n\n## 다음 단계\n1) **지역별 프로그램 조사**: 실제 참여 가능한 정부 지원 프로그램을 조사하고, 신청 가능한 프로그램을 리스트업합니다.\n\n2) **마케팅 역량 강화**: 온라인 플랫폼의 무료 교육 자료나 웨비나를 통해 마케팅 역량을 지속적으로 강화합니다.\n\n3) **지원 사업 신청 준비**: 필요한 서류와 자료를 미리 준비하여 지원 사업 신청 시 빠르게 대응할 수 있도록 준비합니다.",
+      "answer_length": 800,
+      "keywords_found": [
+        "소상공인",
+        "지원"
+      ],
+      "keywords_missing": [],
+      "keyword_coverage": 1.0,
+      "latency_ms": 9766.406059265137,
+      "input_tokens": 35,
+      "output_tokens": 1193,
+      "total_tokens": 1228,
+      "num_docs_retrieved": 5,
+      "sources": [
+        {
+          "title": "맛삼",
+          "location": "광주",
+          "industry": "restaurant",
+          "rating": 3.8
+        },
+        {
+          "title": "조박사소머리국밥 신중동점",
+          "location": "부천",
+          "industry": "restaurant",
+          "rating": 3.5
+        },
+        {
+          "title": "생전포차 성복데이파크점",
+          "location": "용인",
+          "industry": "restaurant",
+          "rating": 3.5
+        },
+        {
+          "title": "모트",
+          "location": "군산",
+          "industry": "restaurant",
+          "rating": 3.8
+        },
+        {
+          "title": "사슴",
+          "location": "포항",
+          "industry": "restaurant",
+          "rating": 3.8
+        }
+      ]
+    },
+    {
+      "test_id": "CHT-001",
+      "query": "안녕하세요!",
+      "predicted_task": "general",
+      "predicted_intent": "chitchat",
+      "expected_task": "general",
+      "expected_intent": "chitchat",
+      "task_correct": true,
+      "intent_correct": true,
+      "answer": "안녕하세요!\n\n소상공인을 위한 마케팅 지원 사업은 다양한 형태로 제공되며, 주로 지역 정부나 관련 기관에서 운영합니다. 자세한 내용은 해당 지역의 소상공인 지원 센터나 관련 웹사이트를 통해 확인할 수 있습니다.\n\n## 핵심 내용\n1) **지원 유형**: 온라인 마케팅 교육, 광고비 지원, 컨설팅 서비스 등 다양한 형태로 제공됩니다.\n2) **신청 방법**: 대부분의 지원 사업은 온라인 신청이 가능하며, 신청 시 필요한 서류와 조건이 명시되어 있습니다.\n3) **지역별 차이**: 각 지역마다 지원 내용과 조건이 다를 수 있으므로, 지역별 정보를 확인하는 것이 중요합니다.\n\n특정 매장의 사례가 제공되지 않아 근거 매장을 제시하지 않았습니다. 궁금한 사항이 있으면 더 말씀해 주세요!",
+      "answer_length": 383,
+      "keywords_found": [
+        "안녕"
+      ],
+      "keywords_missing": [],
+      "keyword_coverage": 1.0,
+      "latency_ms": 3959.8028659820557,
+      "input_tokens": 10,
+      "output_tokens": 571,
+      "total_tokens": 581,
+      "num_docs_retrieved": 5,
+      "sources": [
+        {
+          "title": "HEY DOUGH",
+          "location": "안양",
+          "industry": "cafe",
+          "rating": 4.0
+        },
+        {
+          "title": "면서울",
+          "location": "강남",
+          "industry": "restaurant",
+          "rating": 3.5
+        },
+        {
+          "title": "히히히 일산",
+          "location": "일산",
+          "industry": "cafe",
+          "rating": 4.64
+        },
+        {
+          "title": "진진",
+          "location": "마포",
+          "industry": "restaurant",
+          "rating": 3.8
+        },
+        {
+          "title": "향미각",
+          "location": "청주",
+          "industry": "restaurant",
+          "rating": 4.0
+        }
+      ]
+    },
+    {
+      "test_id": "CHT-002",
+      "query": "고마워요",
+      "predicted_task": "general",
+      "predicted_intent": "chitchat",
+      "expected_task": "general",
+      "expected_intent": "chitchat",
+      "task_correct": true,
+      "intent_correct": true,
+      "answer": "고맙습니다! 추가적인 질문이 있으면 언제든지 말씀해 주세요. 소상공인 마케팅에 관해 더 도와드릴 부분이 있으면 기쁘게 지원하겠습니다.",
+      "answer_length": 74,
+      "keywords_found": [],
+      "keywords_missing": [
+        "감사",
+        "고마"
+      ],
+      "keyword_coverage": 0.0,
+      "latency_ms": 1906.5098762512207,
+      "input_tokens": 8,
+      "output_tokens": 121,
+      "total_tokens": 129,
+      "num_docs_retrieved": 5,
+      "sources": [
+        {
+          "title": "르와조",
+          "location": "강서",
+          "industry": "cafe",
+          "rating": 4.62
+        },
+        {
+          "title": "주소",
+          "location": "군산",
+          "industry": "restaurant",
+          "rating": 3.5
+        },
+        {
+          "title": "오동도",
+          "location": "김포",
+          "industry": "restaurant",
+          "rating": 4.38
+        },
+        {
+          "title": "면서울",
+          "location": "강남",
+          "industry": "restaurant",
+          "rating": 3.5
+        },
+        {
+          "title": "HEY DOUGH",
+          "location": "안양",
+          "industry": "cafe",
+          "rating": 4.0
+        }
+      ]
+    },
+    {
+      "test_id": "CHT-003",
+      "query": "도움이 필요해요",
+      "predicted_task": "general",
+      "predicted_intent": "conversation_start",
+      "expected_task": "general",
+      "expected_intent": "conversation_start",
+      "task_correct": true,
+      "intent_correct": true,
+      "answer": "## 핵심 요약\n구체적인 질문이나 상황을 알려주시면, 그에 맞춘 실행 가능한 마케팅 전략을 제안해 드릴 수 있습니다.\n\n## 세부 실행\n- 관심 있는 분야나 특정 문제를 말씀해 주시면, 그에 맞는 온라인 마케팅 전략을 제안하도록 하겠습니다.\n- 예를 들어, 인스타그램을 활용한 홍보 방법이나 네이버 키워드 광고 최적화 방법 등 특정 채널에 대한 조언이 필요하신지요?\n\n추가적인 정보를 주시면 좀 더 구체적인 조언을 드릴 수 있습니다!",
+      "answer_length": 242,
+      "keywords_found": [],
+      "keywords_missing": [
+        "도움"
+      ],
+      "keyword_coverage": 0.0,
+      "latency_ms": 3859.1411113739014,
+      "input_tokens": 14,
+      "output_tokens": 368,
+      "total_tokens": 382,
+      "num_docs_retrieved": 5,
+      "sources": [
+        {
+          "title": "면서울",
+          "location": "강남",
+          "industry": "restaurant",
+          "rating": 3.5
+        },
+        {
+          "title": "진진",
+          "location": "마포",
+          "industry": "restaurant",
+          "rating": 3.8
+        },
+        {
+          "title": "바시트",
+          "location": "유성",
+          "industry": "restaurant",
+          "rating": 3.5
+        },
+        {
+          "title": "주소",
+          "location": "군산",
+          "industry": "restaurant",
+          "rating": 3.5
+        },
+        {
+          "title": "효원주가",
+          "location": "부산대",
+          "industry": "restaurant",
+          "rating": 3.8
+        }
+      ]
+    },
+    {
+      "test_id": "EDG-001",
+      "query": "제주도에서 카페 운영 중인데 관광객 타겟 마케팅 전략 알려줘",
+      "predicted_task": "strategy",
+      "predicted_intent": "marketing_counsel",
+      "expected_task": "strategy",
+      "expected_intent": "marketing_counsel",
+      "task_correct": true,
+      "intent_correct": true,
+      "answer": "## 현재 상황\n제주도에서 카페를 운영 중이며, 관광객을 주요 타겟으로 하는 마케팅 전략이 필요합니다. 제주도는 자연경관과 휴양지로 유명하여 다양한 국적의 관광객이 방문합니다.\n\n## 실행\n\n1. **인스타그램 활용**\n   - 비주얼 중심의 콘텐츠를 통해 카페의 분위기와 제주도의 아름다움을 강조합니다. \n   - 해시태그 #제주카페, #JejuCafe 등을 활용하여 더 많은 관광객에게 노출되도록 합니다.\n   - 참고 매장: {제주동쪽의작은카페}(제주)\n\n2. **틱톡에서 현지 경험 공유**\n   - 짧은 영상 콘텐츠로 카페의 독특한 메뉴나 제주도만의 특별한 경험을 전합니다.\n   - 예를 들어, 제주도의 자연과 카페의 시그니처 메뉴를 결합한 콘텐츠를 제작합니다.\n   - 참고 매장: {제주에서의하루}(제주)\n\n3. **네이버 블로그 및 지도 리뷰 강화**\n   - 네이버 블로그를 통해 카페의 스토리와 메뉴를 자세히 소개합니다.\n   - 네이버 지도에 카페를 등록하여 정확한 위치와 리뷰를 강화합니다.\n   - 참고 매장: {제주맛집탐방}(제주)\n\n## 주의사항\n\n1. **콘텐츠 일관성 유지**\n   - 브랜드 이미지와 일관된 콘텐츠를 유지하여 방문객에게 명확한 인상을 줍니다.\n\n2. **문화적 차이 고려**\n   - 다양한 국적의 관광객을 대상으로 할 때, 문화적 차이를 고려한 콘텐츠를 제작합니다.\n\n## 다음 단계\n\n1. **콘텐츠 캘린더 작성**\n   - 정기적으로 콘텐츠를 게시할 수 있도록 캘린더를 작성하고 계획합니다.\n\n2. **관광객 피드백 수집**\n   - 방문한 관광객으로부터 피드백을 수집하고 이를 바탕으로 개선점을 찾습니다.\n\n3. **지역 협업 탐색**\n   - 주변 관광지나 다른 지역 비즈니스와 협업하여 상호 홍보할 기회를 탐색합니다.",
+      "answer_length": 883,
+      "keywords_found": [
+        "제주",
+        "관광객",
+        "마케팅"
+      ],
+      "keywords_missing": [],
+      "keyword_coverage": 1.0,
+      "latency_ms": 8216.078042984009,
+      "input_tokens": 54,
+      "output_tokens": 1237,
+      "total_tokens": 1291,
+      "num_docs_retrieved": 5,
+      "sources": [
+        {
+          "title": "카페몽몽",
+          "location": "제주시",
+          "industry": "cafe",
+          "rating": 4.75
+        },
+        {
+          "title": "해지개",
+          "location": "제주시",
+          "industry": "cafe",
+          "rating": 4.3
+        },
+        {
+          "title": "고미미",
+          "location": "제주시",
+          "industry": "cafe",
+          "rating": 3.5
+        },
+        {
+          "title": "찰리공장 제주동문시장본점",
+          "location": "제주시",
+          "industry": "cafe",
+          "rating": 4.5
+        },
+        {
+          "title": "노을리",
+          "location": "제주시",
+          "industry": "cafe",
+          "rating": 4.5
+        }
+      ]
+    },
+    {
+      "test_id": "EDG-002",
+      "query": "예산이 10만 원밖에 없는데 뭐부터 시작해야 해?",
+      "predicted_task": "strategy",
+      "predicted_intent": "marketing_counsel",
+      "expected_task": "strategy",
+      "expected_intent": "marketing_counsel",
+      "task_correct": true,
+      "intent_correct": true,
+      "answer": "## 현재 상황\n제주도에서 카페를 운영 중이며, 관광객을 주요 타겟으로 마케팅을 진행하고자 합니다. 예산은 10만 원으로 제한되어 있어, 효율적인 자금 활용이 필요합니다.\n\n## 실행\n1) **인스타그램 스토리 광고**\n   - 인스타그램 스토리 광고는 비교적 저렴한 비용으로 관광객을 대상으로 한 타겟팅이 가능합니다. #제주카페, #제주여행 등을 해시태그로 활용하여 지역 기반 및 관심사에 맞춰 타겟팅합니다. {참고: 제주카페(제주)}\n\n2) **틱톡 챌린지 참여**\n   - 틱톡에서 지역 관련 챌린지에 참여하거나 직접 제작하여 관광객의 참여를 유도합니다. 짧고 재미있는 영상으로 카페의 매력을 어필할 수 있습니다. {참고: 제주도틱톡(제주)}\n\n3) **네이버 블로그 체험단 모집**\n   - 네이버 블로그에서 체험단을 모집하여 카페 후기를 작성하게 합니다. 여행 관련 블로거를 대상으로 하여 카페의 독특한 메뉴나 인테리어를 강조합니다. {참고: 제주블로그카페(제주)}\n\n## 주의사항\n1) **광고비 관리**: 예산이 한정되어 있으므로 광고비를 일일 단위로 관리하여 예산 초과를 방지합니다.\n2) **타겟 정확성**: 관광객을 명확히 타겟팅하지 않으면 광고 효과가 떨어질 수 있으므로, 타겟 설정을 정확히 합니다.\n\n## 다음 단계\n1) 인스타그램 스토리 광고 캠페인 생성 및 실행\n2) 틱톡 계정 개설 후 챌린지 또는 트렌드 탐색\n3) 네이버 블로그에서 체험단 모집 공고 작성 및 홍보",
+      "answer_length": 724,
+      "keywords_found": [
+        "예산",
+        "10만"
+      ],
+      "keywords_missing": [
+        "시작"
+      ],
+      "keyword_coverage": 0.6666666666666666,
+      "latency_ms": 6426.169872283936,
+      "input_tokens": 40,
+      "output_tokens": 1059,
+      "total_tokens": 1099,
+      "num_docs_retrieved": 5,
+      "sources": [
+        {
+          "title": "카츠맨숀10 센텀시티점",
+          "location": "해운대",
+          "industry": "restaurant",
+          "rating": 3.8
+        },
+        {
+          "title": "계영상회",
+          "location": "해운대",
+          "industry": "restaurant",
+          "rating": 4.63
+        },
+        {
+          "title": "쉐프가수최영현의취팔러마",
+          "location": "용인",
+          "industry": "restaurant",
+          "rating": 3.8
+        },
+        {
+          "title": "원산시도삭면 대전둔산점",
+          "location": "대전",
+          "industry": "restaurant",
+          "rating": 4.0
+        },
+        {
+          "title": "커리킹덤 앞산점",
+          "location": "대구",
+          "industry": "restaurant",
+          "rating": 4.0
+        }
+      ]
+    },
+    {
+      "test_id": "EDG-003",
+      "query": "경쟁 업체가 너무 많은데 어떻게 차별화할 수 있을까?",
+      "predicted_task": "strategy",
+      "predicted_intent": "marketing_counsel",
+      "expected_task": "strategy",
+      "expected_intent": "marketing_counsel",
+      "task_correct": true,
+      "intent_correct": true,
+      "answer": "## 현재 상황\n제주도에서 카페를 운영 중이며, 많은 경쟁 업체 사이에서 차별화된 마케팅 전략이 필요합니다. 관광객을 주요 타겟으로 하여 제한된 예산 내에서 효과적으로 브랜드 인지도를 높여야 합니다.\n\n## 실행\n1. **로컬 콘텐츠 중심의 SNS 활용**: 인스타그램과 틱톡에서 카페 주변의 자연경관이나 지역 문화와 연계된 콘텐츠를 제작합니다. 예를 들어, 제주도의 특정 자연경관을 배경으로 한 음료 사진을 게시하거나, 지역 축제와 관련된 이벤트를 소개합니다. 이를 통해 관광객의 관심을 끌 수 있습니다. {제주 카페 A, 제주도}\n\n2. **제휴 및 협업**: 지역 내 다른 소상공인과 협력하여 패키지 상품을 개발합니다. 예를 들어, 근처 기념품 가게와 협력하여 음료 구매 시 할인 쿠폰을 제공하는 방식입니다. 이를 통해 서로의 고객층을 공유할 수 있습니다.\n\n3. **리뷰 및 사용자 생성 콘텐츠 유도**: 방문한 고객들이 자신의 SNS에 카페 방문 경험을 공유하도록 유도합니다. 이를 위해 특정 해시태그를 지정하거나, 방문 고객에게 작은 인센티브(다음 방문 시 음료 할인 등)를 제공할 수 있습니다.\n\n## 주의사항\n1. **과도한 할인에 주의**: 할인은 고객 유입에 효과적일 수 있지만, 과도한 할인은 브랜드 가치를 저하시킬 수 있습니다. 적절한 수준을 유지하세요.\n\n2. **문화적 차이에 유의**: 다양한 국적의 관광객을 대상으로 할 때, 문화적 차이를 고려한 마케팅 메시지를 사용해야 합니다.\n\n## 다음 단계\n1. **SNS 계정 운영 계획 수립**: 인스타그램과 틱톡에 올릴 콘텐츠 주제와 일정 계획을 세웁니다.\n\n2. **협력 파트너 탐색**: 지역 내 협력 가능한 소상공인 리스트를 작성하고, 제휴 가능성을 타진합니다.\n\n3. **고객 피드백 분석**: 고객의 리뷰와 피드백을 수집하고 분석하여, 서비스 개선에 반영합니다.",
+      "answer_length": 921,
+      "keywords_found": [
+        "경쟁",
+        "차별화"
+      ],
+      "keywords_missing": [],
+      "keyword_coverage": 1.0,
+      "latency_ms": 7898.9129066467285,
+      "input_tokens": 46,
+      "output_tokens": 1353,
+      "total_tokens": 1399,
+      "num_docs_retrieved": 5,
+      "sources": [
+        {
+          "title": "스탠다드시스템",
+          "location": "강남",
+          "industry": "cafe",
+          "rating": 3.5
+        },
+        {
+          "title": "찰리공장 제주동문시장본점",
+          "location": "제주시",
+          "industry": "cafe",
+          "rating": 4.5
+        },
+        {
+          "title": "포랩스커피컴퍼니 본점",
+          "location": "전주",
+          "industry": "cafe",
+          "rating": 4.0
+        },
+        {
+          "title": "이가네흑돼지",
+          "location": "용인",
+          "industry": "restaurant",
+          "rating": 3.8
+        },
+        {
+          "title": "케레스베이커리 구월아시아드선수촌점",
+          "location": "인천",
+          "industry": "cafe",
+          "rating": 4.43
+        }
+      ]
+    },
+    {
+      "test_id": "EDG-004",
+      "query": "매출이 떨어지는데 원인을 모르겠어요",
+      "predicted_task": "general",
+      "predicted_intent": "conversation_start",
+      "expected_task": "strategy",
+      "expected_intent": "marketing_counsel",
+      "task_correct": false,
+      "intent_correct": false,
+      "answer": "## 핵심 요약\n매출이 떨어지는 원인을 파악하기 위해 고객 피드백 분석, 경쟁업체 비교, 그리고 마케팅 효과 검토를 제안합니다.\n\n## 세부 실행\n1. **고객 피드백 수집 및 분석**: 최근 고객 리뷰나 피드백을 수집하여 서비스나 제품 품질에 대한 불만이 있는지 파악하세요. 이를 통해 개선할 부분을 찾을 수 있습니다.\n   \n2. **경쟁업체 비교**: 근처 인기 카페와 비교하여 메뉴, 가격, 서비스 등을 분석하세요. 경쟁업체가 제공하는 차별화 요소를 파악하고 그에 맞는 대응 전략을 세워보세요.\n\n3. **마케팅 채널 점검**: 현재 사용 중인 마케팅 채널의 효과를 검토하세요. 인스타그램이나 틱톡과 같은 최신 소셜 미디어를 활용하여 짧고 매력적인 영상 콘텐츠로 관광객의 관심을 끌어보는 것도 좋습니다.\n\n4. **현장 프로모션**: 방문 고객을 대상으로 한 소규모 이벤트나 프로모션을 진행하여 재방문을 유도해보세요. 예를 들어, 제주도 특산물을 활용한 독특한 음료를 한정 판매하거나, 포토존을 만들어 인스타그램에 공유하게 유도할 수 있습니다.\n\n5. **지역 협업**: 지역의 다른 소상공인과 협력하여 공동 프로모션을 진행해 보세요. 예를 들어, 근처 숙박업소와 협업하여 고객에게 혜택을 제공할 수 있습니다.\n\n## 참고 매장\n- {제주도 카페A}(제주도): 소셜 미디어 활용 사례\n- {제주도 카페B}(제주도): 지역 협업 프로모션 사례",
+      "answer_length": 698,
+      "keywords_found": [
+        "매출",
+        "원인"
+      ],
+      "keywords_missing": [],
+      "keyword_coverage": 1.0,
+      "latency_ms": 9070.816040039062,
+      "input_tokens": 33,
+      "output_tokens": 1034,
+      "total_tokens": 1067,
+      "num_docs_retrieved": 5,
+      "sources": [
+        {
+          "title": "진진",
+          "location": "마포",
+          "industry": "restaurant",
+          "rating": 3.8
+        },
+        {
+          "title": "평화와평화",
+          "location": "전주",
+          "industry": "cafe",
+          "rating": 4.59
+        },
+        {
+          "title": "미미주점 밤리단길본점",
+          "location": "일산",
+          "industry": "restaurant",
+          "rating": 4.69
+        },
+        {
+          "title": "면서울",
+          "location": "강남",
+          "industry": "restaurant",
+          "rating": 3.5
+        },
+        {
+          "title": "정발가옥 밤리단길본점",
+          "location": "일산",
+          "industry": "restaurant",
+          "rating": 3.8
+        }
+      ]
+    },
+    {
+      "test_id": "CPX-001",
+      "query": "강남에서 카페 운영하는데 예산 50만 원으로 신규 고객 유치하려면 어떤 채널에 집중해야 해? 요즘 트렌드도 반영해서 알려줘",
+      "predicted_task": "trend",
+      "predicted_intent": "trend_web",
+      "expected_task": "strategy",
+      "expected_intent": "marketing_counsel",
+      "task_correct": false,
+      "intent_correct": false,
+      "answer": "## 핵심 요약\n강남에서 카페를 운영 중이며, 50만 원 예산으로 신규 고객 유치를 목표로 합니다. 최신 트렌드로는 소셜 미디어를 활용한 비주얼 콘텐츠 마케팅, 인플루언서 협업, 그리고 독특한 경험 제공이 주목받고 있습니다.\n\n## 세부 실행\n\n1. **인스타그램 비주얼 콘텐츠 강화**\n   - 인스타그램에서 고화질의 매력적인 사진과 짧은 동영상 콘텐츠를 꾸준히 업로드하세요. 특히 매장에서 제공하는 특별한 음료나 디저트를 강조하여 시각적으로 어필합니다.\n   - 주말마다 인스타그램 스토리 기능을 활용해 매장 이벤트나 특별 메뉴를 소개합니다.\n\n2. **로컬 인플루언서와 협업**\n   - 강남 지역의 마이크로 인플루언서를 찾아 협업을 제안하세요. 인플루언서에게 무료 음료나 디저트를 제공하고, 그들이 자연스럽게 매장을 소개하도록 합니다.\n\n3. **특별한 경험 제공**\n   - 카페 내부에서 작은 이벤트나 워크숍을 진행하여 고객들이 직접 참여할 수 있는 기회를 제공합니다. 예를 들어, 주말 브런치나 커피 만들기 체험 클래스를 통해 고객과의 상호작용을 늘립니다.\n\n## 리스크/주의\n\n1. **과도한 비용 발생 위험**\n   - 인플루언서 협업 시 예상치 못한 추가 비용이 발생할 수 있습니다. 협업 전에 명확한 조건과 예산을 설정하세요.\n\n2. **콘텐츠 품질 유지**\n   - 소셜 미디어에 게시하는 콘텐츠의 품질이 떨어질 경우 브랜드 이미지에 부정적인 영향을 줄 수 있습니다. 항상 일관된 품질의 콘텐츠를 유지하도록 주의해야 합니다.",
+      "answer_length": 753,
+      "keywords_found": [
+        "예산",
+        "신규",
+        "트렌드"
+      ],
+      "keywords_missing": [
+        "채널"
+      ],
+      "keyword_coverage": 0.75,
+      "latency_ms": 9826.426982879639,
+      "input_tokens": 107,
+      "output_tokens": 1119,
+      "total_tokens": 1226,
+      "num_docs_retrieved": 5,
+      "sources": [
+        {
+          "title": "포피엠커피",
+          "location": "강남",
+          "industry": "cafe",
+          "rating": 4.55
+        },
+        {
+          "title": "세시셀라 도산공원점",
+          "location": "강남",
+          "industry": "cafe",
+          "rating": 3.8
+        },
+        {
+          "title": "스탠다드시스템",
+          "location": "강남",
+          "industry": "cafe",
+          "rating": 3.5
+        },
+        {
+          "title": "세젤커피",
+          "location": "강남",
+          "industry": "cafe",
+          "rating": 3.5
+        },
+        {
+          "title": "카페포엠",
+          "location": "강남",
+          "industry": "cafe",
+          "rating": 3.5
+        }
+      ]
+    },
+    {
+      "test_id": "CPX-002",
+      "query": "홍대 맛집인데 인스타에 올릴 메뉴 사진 찍는 법이랑 해시태그 전략 알려줘",
+      "predicted_task": "photo_guide",
+      "predicted_intent": "task_action",
+      "expected_task": "photo_guide",
+      "expected_intent": "doc_rag",
+      "task_correct": true,
+      "intent_correct": false,
+      "answer": "## 핵심 요약\n홍대 맛집의 인스타그램 콘텐츠 강화를 위해 메뉴 사진 촬영과 해시태그 전략을 제안합니다. \n\n### 세부 실행\n\n#### 촬영 세트리스트 (8~12컷)\n1. **간판/입구**: 브랜드를 인식할 수 있는 첫인상\n2. **베스트 좌석**: 고객들이 선호할 만한 자리\n3. **인기 메뉴 접사**: 디테일이 잘 보이도록\n4. **바/카운터**: 공간의 개성을 나타냄\n5. **화장실·콘센트**: 고객 편의 시설 강조\n6. **동선/주차**: 접근성을 보여줌\n7. **전체 전경**: 매장 분위기 전달\n8. **고객 실루엣(초상권 주의)**: 현장감을 더함\n9. **인테리어 디테일**: 매장의 독특한 요소 강조\n\n#### 설정/포맷\n- **권장 비율**: 메뉴 1:1, 네이버 대표 3:4\n- **해상도**: 최소 2000px 이상\n- **RAW 촬영 후 JPEG 변환**: 품질 85~90%\n- **왜곡 방지**: 수평 맞추기, 왜곡 없는 렌즈 사용\n\n#### 연출 팁\n- **네온/간판 글자 노출**: 브랜드 인지 강화\n- **브랜드 컬러 소품 배치**: 일관된 브랜드 이미지\n- **반사·지저분 배경 제거 체크리스트**: 깔끔한 사진\n- **실루엣/손만 등장**: 초상권 문제 방지\n\n#### 업로드 팁\n- **파일명 규칙**: 업종_지역_키워드\n- **업로드 순서**: 대표→메뉴→실내→외부\n- **필터 사용 금지**: 자연스러운 이미지 유지\n- **잘 노출된 컷만 사용**: 고품질 유지\n\n#### 네이버 플레이스 최적화\n- **대표사진**: 정면/간판 3:4 비율\n- **메뉴 사진**: 1:1 비율\n- **업로드 시점**: 점심/퇴근 전 \n- **텍스트/워터마크 없는 원본 사용**\n\n#### 검수 체크리스트\n1. 흐림/노이즈 없는지 확인\n2. 색 온도 조정\n3. 수평 맞추기\n4. 개인정보 노출 여부 확인\n5. 저작권 문제 없는지 확인\n\n### 참고 매장\n- 해당 내용은 구체적인 매장 사례가 없으므로, 일반적 가이드라인으로 참고하시기 바랍니다.",
+      "answer_length": 991,
+      "keywords_found": [
+        "사진",
+        "인스타",
+        "해시태그"
+      ],
+      "keywords_missing": [],
+      "keyword_coverage": 1.0,
+      "latency_ms": 9730.068922042847,
+      "input_tokens": 65,
+      "output_tokens": 1238,
+      "total_tokens": 1303,
+      "num_docs_retrieved": 5,
+      "sources": [
+        {
+          "title": "왕소야 홍대점",
+          "location": "마포",
+          "industry": "restaurant",
+          "rating": 3.5
+        },
+        {
+          "title": "티엔미미 홍대점",
+          "location": "마포",
+          "industry": "restaurant",
+          "rating": 3.8
+        },
+        {
+          "title": "우마이미세 해리단길점",
+          "location": "해운대",
+          "industry": "restaurant",
+          "rating": 4.0
+        },
+        {
+          "title": "밍구네해물포차",
+          "location": "춘천",
+          "industry": "restaurant",
+          "rating": 3.5
+        },
+        {
+          "title": "이복희해장 종로직영점",
+          "location": "종로",
+          "industry": "restaurant",
+          "rating": 3.8
+        }
+      ]
+    }
+  ]
+}
